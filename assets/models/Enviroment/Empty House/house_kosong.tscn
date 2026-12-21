@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://vm2pin1mue5w"]
+
+[ext_resource type="PackedScene" uid="uid://dw6xgrn1paw3y" path="res://assets/models/Enviroment/Empty House/house_kosong.glb" id="1_d7nfw"]
+
+[node name="house_kosong" instance=ExtResource("1_d7nfw")]

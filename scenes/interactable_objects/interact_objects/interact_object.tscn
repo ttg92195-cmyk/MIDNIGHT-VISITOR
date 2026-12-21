@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bulb2uj4m6k4y"]
+
+[ext_resource type="Script" uid="uid://bahwm273s48h8" path="res://scripts/objects/interactable_object.gd" id="1_gljqq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_evhy7"]
+size = Vector3(2.0082397, 3.6777344, 2.0255127)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5fgx8"]
+
+[node name="Interact_Object" type="StaticBody3D" node_paths=PackedStringArray("collider") groups=["interact_object"]]
+script = ExtResource("1_gljqq")
+collider = NodePath("Interact_Collision")
+
+[node name="Interact_Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_evhy7")
+
+[node name="Mesh_Placeholder" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_5fgx8")

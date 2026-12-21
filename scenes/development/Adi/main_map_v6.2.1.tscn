@@ -1,0 +1,647 @@
+[gd_scene load_steps=47 format=3 uid="uid://b6ctqm3j2qi3l"]
+
+[ext_resource type="Script" uid="uid://c8n7j3ruoqa1l" path="res://scripts/systems/main_map.gd" id="1_ex4nn"]
+[ext_resource type="Resource" uid="uid://clatxubm27qpd" path="res://assets/dialogue/main.dialogue" id="2_fqo0s"]
+[ext_resource type="Texture2D" uid="uid://sdh2o7jct31v" path="res://assets/panorama/qwantani_moon_noon_puresky_1k.hdr" id="3_hr08i"]
+[ext_resource type="PackedScene" uid="uid://8a38my28t4v7" path="res://scenes/entitys/player.tscn" id="4_w0j3f"]
+[ext_resource type="PackedScene" uid="uid://d2npgl64yk6cq" path="res://scenes/entitys/e_bobby.tscn" id="5_35rai"]
+[ext_resource type="PackedScene" uid="uid://yry8nniu7iht" path="res://scenes/entitys/e_valeria.tscn" id="6_tpawp"]
+[ext_resource type="PackedScene" uid="uid://ljdve5xdktd8" path="res://scenes/objects/house.tscn" id="7_32bnh"]
+[ext_resource type="PackedScene" uid="uid://cvrog77yspmgn" path="res://scenes/interactable_objects/interact_objects/refrigerator.tscn" id="8_xcr4a"]
+[ext_resource type="PackedScene" uid="uid://bl01dr3iti3hk" path="res://scenes/interactable_objects/interact_objects/battery.tscn" id="9_336tt"]
+[ext_resource type="PackedScene" uid="uid://ccotqn118laxb" path="res://scenes/interactable_objects/interact_objects/generator.tscn" id="10_rocqp"]
+[ext_resource type="PackedScene" uid="uid://br6avifn7skwy" path="res://scenes/interactable_objects/interact_objects/microwave.tscn" id="11_bxxpn"]
+[ext_resource type="PackedScene" uid="uid://dy6g0jk0v3tym" path="res://scenes/interactable_objects/hideable_objects/ho_wardrobe.tscn" id="12_blco8"]
+[ext_resource type="PackedScene" uid="uid://c30nvnvv7qbj8" path="res://scenes/interactable_objects/hideable_objects/ho_bed.tscn" id="13_poucm"]
+[ext_resource type="PackedScene" uid="uid://bccolghmoldwj" path="res://assets/models/objects/lampu.tscn" id="14_q5q4t"]
+[ext_resource type="PackedScene" uid="uid://ctol2kehjknxd" path="res://scenes/objects/road.tscn" id="15_88b77"]
+[ext_resource type="Script" uid="uid://bj5aurgn0gj8o" path="res://scripts/systems/lights_manager.gd" id="15_w0j3f"]
+[ext_resource type="PackedScene" uid="uid://bxqjeloq6pufv" path="res://scenes/game_over.tscn" id="16_bircr"]
+[ext_resource type="PackedScene" uid="uid://bov4iv61fdb5k" path="res://scenes/game_win.tscn" id="17_8yf16"]
+[ext_resource type="Script" uid="uid://dum4nyjo4ue7r" path="res://scripts/systems/game_settings.gd" id="18_svcu1"]
+[ext_resource type="Script" uid="uid://dqnovsnptgwhp" path="res://scripts/systems/game_manager.gd" id="19_elput"]
+[ext_resource type="Script" uid="uid://5g5mgqrec03n" path="res://scripts/pembatas1_area_3d.gd" id="20_mflew"]
+[ext_resource type="PackedScene" uid="uid://c8qah2f026gpn" path="res://scenes/interactable_objects/interact_objects/saklar.tscn" id="21_od5ga"]
+[ext_resource type="FontFile" uid="uid://dbvjkxjann8fn" path="res://assets/fonts/Dead Font Walking.otf" id="22_hr08i"]
+[ext_resource type="PackedScene" uid="uid://o7jg4g6h76r3" path="res://scenes/object_assets/monitor.tscn" id="22_ss7x6"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_p380l"]
+panorama = ExtResource("3_hr08i")
+energy_multiplier = 0.45
+
+[sub_resource type="Sky" id="Sky_7iucf"]
+sky_material = SubResource("PanoramaSkyMaterial_p380l")
+
+[sub_resource type="Environment" id="Environment_pcnys"]
+background_mode = 2
+background_color = Color(0, 0.03529412, 0.12156863, 1)
+sky = SubResource("Sky_7iucf")
+tonemap_mode = 2
+glow_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.011764706, 0.05490196, 0.11764706, 1)
+fog_density = 1.0
+fog_sky_affect = 0.1
+fog_depth_begin = 0.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_vib1c"]
+vertices = PackedVector3Array(-74.75, 0.28099072, -7, -15, 0.28099072, -6.75, -15, 0.28099072, -8.25, -13.25, 0.28099072, -8.5, -13.5, 0.28099072, -74.75, -74.75, 0.28099072, -74.75, -2.75, 0.28099072, -8.5, -2.75, 0.28099072, -9.5, -3.75, 0.28099072, -9.75, -3.75, 0.28099072, -12, -2.75, 0.28099072, -12.25, -2.5, 0.28099072, -13.5, -1, 0.28099072, -13.5, -1.25, 0.28099072, -74.75, 8.5, 0.28099072, -13.5, 8.75, 0.28099072, -74.75, 10.25, 0.28099072, -13.25, 74.75, 0.28099072, -11.25, 74.75, 0.28099072, -74.75, 10.25, 0.28099072, -11.25, -1.75, 1.5309907, -11.5, -2.5, 1.5309907, -11.25, -2.5, 1.5309907, -10.5, -1.75, 1.5309907, -10.25, 9.25, 1.5309907, -8.5, 9.25, 1.5309907, -12.5, -1.75, 1.5309907, -8.5, -1.75, 1.5309907, -12.5, 10.25, 0.28099072, 12.25, 74.75, 0.28099072, 12.25, -14.75, 8.030991, 14.25, 5, 11.030991, 15.5, 5, 11.030991, -8, -14.75, 8.030991, -8, 5.5, 10.030991, -8, 5.5, 10.280991, 15.5, 11.75, 7.0309906, 15.5, 11.75, 7.0309906, -8, -4.25, 7.7809906, 14, 6, 7.7809906, 14, 5.75, 7.7809906, -7.75, -4.25, 7.7809906, -7.75, -9.25, 1.5309907, -7.5, -9.25, 1.5309907, -6.75, -8, 1.5309907, -6.75, -8, 1.5309907, -7.5, -8.5, 4.5309906, -6.25, -8.75, 4.5309906, -7.5, -9.25, 4.5309906, -6.5, -11.5, 4.5309906, -0.75, -11, 4.5309906, -0.75, -10.75, 4.5309906, -1.25, -11.75, 4.5309906, -1.25, -12, 4.5309906, -5.5, -12.75, 4.5309906, -5.25, -12.75, 4.5309906, -3, -7.5, 4.5309906, -5.5, -6.75, 4.5309906, -5.25, -6.75, 4.5309906, -6.25, -8.25, 4.5309906, -5, -6.75, 4.5309906, -1.25, -6.75, 4.5309906, -2.5, -7.75, 4.5309906, -2.75, -11.75, 4.5309906, -6.75, -13.75, 4.5309906, -2.75, -13.75, 4.5309906, -1.25, -4.25, 1.5309907, -1, -5.5, 1.5309907, -0.75, -5.5, 1.5309907, -0.25, -5.75, 1.5309907, -4.75, -5.5, 1.5309907, -3.75, -4.25, 1.5309907, -3.5, -3, 1.5309907, -4, -1.5, 1.5309907, -4.25, -1.25, 1.5309907, -2.5, -0.5, 1.5309907, -2.5, 0, 1.5309907, -5.5, 9, 1.5309907, -5.5, 9, 1.5309907, -7.5, -7.25, 1.5309907, -7.5, -7.5, 1.5309907, -6, -6.5, 1.5309907, -4.75, -5.5, 1.5309907, 1.75, -1.75, 1.5309907, 1.75, -1.5, 1.5309907, -1, -3, 1.5309907, -1.25, 2.5, 4.5309906, -5.25, 2.5, 4.5309906, -3.25, 4, 4.5309906, -3, 4, 4.5309906, -7.5, 0.25, 4.5309906, -5.5, -5.5, 4.5309906, -7.5, -3.25, 4.5309906, -5.5, 2, 4.5309906, -5.5, 0.5, 3.0309906, -2.5, 1.75, 2.7809906, -2.25, 0.33333588, 4.5309906, -4.5, 1.9166641, 4.5309906, -4.416664, -5.5, 4.5309906, -2.75, -3.5, 4.5309906, -2.75, 4.5, 4.5309906, -1.25, 4.5, 4.5309906, -0.75, 5, 4.5309906, -0.5, 8.5, 4.5309906, -2, 5, 4.5309906, -1.5, 9, 4.5309906, -2.25, 9, 4.5309906, -7.5, 5, 4.5309906, -7.5, 5, 4.5309906, 0.5, 9, 4.5309906, 0.5, -74.75, 0.28099072, 18, -15, 0.28099072, 17.75, -12, 1.5309907, -1, -10.25, 1.5309907, -1, -11.5, 1.5309907, -1.75, -10, 1.5309907, -3.75, -9, 1.5309907, -3.5, -8.75, 1.5309907, -4, -11.25, 1.5309907, -3, -10.5, 1.5309907, -3, -8, 1.5309907, -4, -7.5, 1.5309907, -3, -6.75, 1.5309907, -3, -12.25, 1.5309907, -0.25, -13.75, 1.5309907, -6.25, -13.75, 1.5309907, 10, -12.5, 1.5309907, 4, -12.25, 1.5309907, 2, -12.5, 1.5309907, 10.5, -9.75, 1.5309907, 8.5, -10.25, 1.5309907, 8.25, -12.75, 1.5309907, 10, -10.25, 1.5309907, 4.25, 0.5, 1.5309907, -4.75, 0.5, 1.5309907, -3.25, 1.75, 1.5309907, -3.25, 1.75, 1.5309907, -4.75, 6.25, 1.5309907, -3.25, 9, 1.5309907, -3.5, 9, 1.5309907, -4.25, 4.25, 1.5309907, -4.25, 5.75, 1.5309907, 0.75, 5, 1.5309907, 0.5, 5.25, 1.5309907, 1.5, 6, 1.5309907, 1.75, 4.25, 1.5309907, -2.5, 6.25, 1.5309907, -0.75, 9, 1.5309907, 0.5, 9, 1.5309907, -0.5, 9, 1.5309907, 3.75, 9, 1.5309907, 1.75, 2.25, 1.5309907, 1.75, 2.25, 1.5309907, 3.75, 2.75, 1.5309907, -2.25, 2.75, 1.5309907, 0.5, -2.5, 3.7809906, -3.75, -2.5, 3.7809906, -1.5, -1.75, 3.7809906, -1.5, -1.75, 3.7809906, -3.75, -10, 2.2809906, -1.75, -9.75, 2.7809906, -1, -9.25, 2.2809906, -1.75, -10.5, 2.2809906, -2.75, -10.5, 2.2809906, -1.75, -8.25, 2.7809906, -1, -8, 2.2809906, -1.75, -8.75, 2.2809906, -2.75, -9.75, 2.7809906, -3.25, -7, 2.7809906, -2, -8.25, 2.7809906, -3.5, -7.625, 2.2809906, -2.75, -5.25, 2.2809906, -3.25, -4.75, 2.2809906, -1.25, -4.75, 2.2809906, -3.25, 4, 4.5309906, -0.5, 4, 4.5309906, -1.5, 5, 4.5309906, 3, 5, 4.5309906, 3.75, 9, 4.5309906, 3.75, -2.5, 4.5309906, 0.25, -2.5, 4.5309906, 2.25, -1.75, 4.5309906, 2.5, 2, 4.5309906, 3.75, 4, 4.5309906, 3.75, 4.25, 4.5309906, 2.75, 2.25, 4.5309906, 0.25, 4, 4.5309906, 2, 9, 4.5309906, 1.75, -1.75, 4.5309906, 4.25, 1.75, 4.5309906, 4.25, 6.75, 2.2809906, -3, 6.75, 2.2809906, -1, 9, 2.2809906, -1, 9, 2.2809906, -3, -11.75, 4.5309906, 0, -10.75, 4.5309906, 0, -13.75, 4.5309906, 2.25, -3.5, 4.5309906, 0, -5.75, 4.5309906, 0, -13.75, 4.5309906, 0, 1.75, 1.5309907, 7.25, 2.25, 1.5309907, 7, 2.25, 1.5309907, 6.5, 1.75, 1.5309907, 6.25, -1.5, 1.5309907, 5.5, -1.5, 1.5309907, 10.5, 1.75, 1.5309907, 13.5, -1.5, 1.5309907, 4.5, -2.25, 1.5309907, 4.75, -2.25, 1.5309907, 5.25, 1.75, 1.5309907, 4, -1.5, 1.5309907, 11.5, -2.25, 1.5309907, 10.75, -2.25, 1.5309907, 11.25, 1.75, 1.5309907, 1.5, 0.5, 1.7809907, -0.75, -0.25, 1.5309907, -0.5, -1.5, 1.5309907, 13.5, 1.75, 1.7809907, -1, -7.75, 1.5309907, -1.25, -6.75, 1.5309907, -1, -6.75, 1.5309907, -1.5, -2.75, 1.5309907, 4.5, -2.75, 1.5309907, 5.5, -8, 1.5309907, 7.75, -4.5, 1.5309907, 7.75, -4.25, 1.5309907, 7, -3.25, 1.5309907, 7, -2.75, 1.5309907, 7.75, -2.75, 1.5309907, 2.75, -8, 1.5309907, 2.75, -11.75, 1.5309907, 3, -11.75, 1.5309907, 3.5, -10.25, 1.5309907, 3.5, -10.25, 1.5309907, 3, -13.75, 5.2809906, 3.25, -13.75, 5.2809906, 5.75, -11.75, 5.2809906, 5.75, -11.75, 5.2809906, 3.25, -11.5, 4.5309906, 9.75, -11, 4.5309906, 9.75, -10.75, 4.5309906, 9.25, -11.25, 4.5309906, 6, -11.75, 4.5309906, 9.25, -13.75, 4.5309906, 6.25, -13.75, 4.5309906, 9.25, -8.25, 4.5309906, 4.25, -8.25, 4.5309906, 3.25, -11.25, 4.5309906, 3.25, -7.5, 4.5309906, 9.25, -7.25, 4.5309906, 4.75, -7.75, 5.5309906, 3.25, -7.75, 5.5309906, 4, -7, 5.5309906, 4, -6.75, 5.7809906, 4.5, -5.25, 5.5309906, 4, -5.25, 5.5309906, 3.25, -0.5, 4.5309906, 9.25, -0.25, 4.5309906, 9.75, 0.25, 4.5309906, 9.75, 0.5, 4.5309906, 9.25, -3, 4.5309906, 7.5, -2, 4.5309906, 7.25, -2, 4.5309906, 6.75, -3, 4.5309906, 6.5, 1.75, 4.5309906, 7.5, 2.5, 4.5309906, 7.25, 2.5, 4.5309906, 6.75, 1.75, 4.5309906, 6.5, -5, 4.5309906, 4.5, -6, 4.5309906, 4.5, -6.25, 4.5309906, 5, 1.75, 4.5309906, 9.25, -3, 4.5309906, 3.25, -4.75, 4.5309906, 3.25, -1.75, 4.5309906, 9.25, -3, 4.5309906, 9.25, -9.5, 1.5309907, 4, -9.5, 1.5309907, 5.25, -9, 1.5309907, 5.25, -9, 1.5309907, 3.5, 3, 4.5309906, 7.5, 7, 4.5309906, 7.25, 7, 4.5309906, 6.25, 3, 4.5309906, 6.5, 9, 4.5309906, 13.5, 9, 4.5309906, 8.75, 8, 4.5309906, 8.5, 3, 4.5309906, 13.5, 7.75, 4.5309906, 7.5, 7.75, 4.5309906, 6, 8.5, 4.5309906, 4.75, 3, 4.5309906, 4.75, 6.75, 0.5309907, 5.75, 6.75, 0.5309907, 5, 6.25, 0.5309907, 5, 6, 0.5309907, 6, 4, 0.5309907, 6, 3.5, 0.5309907, 8.25, 2.75, 0.5309907, 13.5, 8.25, 0.5309907, 13.5, 8.25, 0.5309907, 6.5, 3.75, 0.5309907, 5, 2.75, 0.5309907, 5, 3.5, 1.0309907, 6, 2.75, 1.5309907, 7.75, 3.5, 1.0309907, 7.75, 2.75, 0.5309907, 8.25, 4.25, 1.5309907, 5, 4.25, 1.5309907, 5.5, 5.75, 1.5309907, 5.5, 5.75, 1.5309907, 5, 8.5, 1.5309907, 6, 8.75, 1.5309907, 5.5, 8.5, 1.5309907, 5, 7.25, 1.5309907, 5, 7.25, 1.5309907, 5.75, 7.75, 1.5309907, 6, -9.5, 1.5309907, 6, -9.5, 1.5309907, 7.75, -9, 1.5309907, 7.75, -9, 1.5309907, 6, 7.5, 5.7809906, 6.5, 7.5, 5.7809906, 7, 8.5, 5.7809906, 7.25, 8.5, 5.5309906, 6, -2.75, 1.5309907, 11.5, -2.75, 1.5309907, 10.5, -2.75, 1.5309907, 8.75, -12.5, 1.5309907, 12.25, -13.75, 1.5309907, 12.5, -13.75, 1.5309907, 13.5, -2.75, 1.5309907, 13.5, -0.5, 4.5309906, 10.25, 1.75, 4.5309906, 13.75, 0.5, 4.5309906, 10.25, -10.75, 4.5309906, 10.25, -11.75, 4.5309906, 10.25, -14, 4.5309906, 13.75, 1.75, 4.5309906, 10.25, -14, 4.5309906, 10.25, 10.25, 0.28099072, 14.25, 8.5, 0.28099072, 14.5, 8.75, 0.28099072, 74.75, 74.75, 0.28099072, 74.75, -12, 1.5309907, 18.75, -11.75, 1.0309907, 20, -11, 1.0309907, 20, -10.75, 1.5309907, 18.75, -3, 1.5309907, 18.75, -3, 1.5309907, 14.5, -14, 1.5309907, 14.5, -14, 1.5309907, 18.75, -2, 0.28099072, 14.5, -2, 0.28099072, 19.25, -3.75, 0.28099072, 19.5, -3.5, 0.28099072, 74.75, -12.5, 0.28099072, 20.5, -12.75, 0.28099072, 19.5, -14.75, 0.28099072, 19.5, -11.5, 0.28099072, 74.75, -11.5, 0.28099072, 20.5, -74.75, 0.28099072, 74.75, -10, 0.28099072, 19.5, -10.25, 0.28099072, 20.5)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(4, 0, 5), PackedInt32Array(7, 6, 8), PackedInt32Array(8, 6, 3), PackedInt32Array(11, 10, 9), PackedInt32Array(13, 12, 11), PackedInt32Array(9, 8, 3), PackedInt32Array(9, 3, 11), PackedInt32Array(11, 3, 4), PackedInt32Array(11, 4, 13), PackedInt32Array(12, 13, 14), PackedInt32Array(14, 13, 15), PackedInt32Array(14, 15, 16), PackedInt32Array(16, 15, 18), PackedInt32Array(16, 18, 17), PackedInt32Array(17, 19, 16), PackedInt32Array(21, 20, 22), PackedInt32Array(22, 20, 23), PackedInt32Array(23, 20, 25), PackedInt32Array(23, 25, 24), PackedInt32Array(24, 26, 23), PackedInt32Array(20, 27, 25), PackedInt32Array(19, 17, 28), PackedInt32Array(28, 17, 29), PackedInt32Array(33, 32, 30), PackedInt32Array(30, 32, 31), PackedInt32Array(37, 36, 34), PackedInt32Array(34, 36, 35), PackedInt32Array(41, 40, 38), PackedInt32Array(38, 40, 39), PackedInt32Array(45, 44, 42), PackedInt32Array(42, 44, 43), PackedInt32Array(48, 47, 46), PackedInt32Array(49, 52, 50), PackedInt32Array(50, 52, 51), PackedInt32Array(55, 54, 53), PackedInt32Array(57, 56, 58), PackedInt32Array(58, 56, 46), PackedInt32Array(51, 52, 55), PackedInt32Array(56, 59, 46), PackedInt32Array(46, 59, 48), PackedInt32Array(61, 60, 62), PackedInt32Array(62, 60, 51), PackedInt32Array(53, 63, 48), PackedInt32Array(64, 55, 65), PackedInt32Array(65, 55, 52), PackedInt32Array(59, 62, 48), PackedInt32Array(48, 62, 53), PackedInt32Array(53, 62, 55), PackedInt32Array(55, 62, 51), PackedInt32Array(68, 67, 66), PackedInt32Array(70, 69, 71), PackedInt32Array(71, 69, 72), PackedInt32Array(74, 73, 75), PackedInt32Array(75, 73, 76), PackedInt32Array(77, 76, 78), PackedInt32Array(78, 76, 79), PackedInt32Array(69, 81, 80), PackedInt32Array(66, 85, 68), PackedInt32Array(68, 85, 84), PackedInt32Array(68, 84, 82), PackedInt32Array(82, 84, 83), PackedInt32Array(80, 79, 69), PackedInt32Array(69, 79, 72), PackedInt32Array(72, 79, 73), PackedInt32Array(73, 79, 76), PackedInt32Array(66, 71, 85), PackedInt32Array(85, 71, 72), PackedInt32Array(87, 86, 88), PackedInt32Array(88, 86, 89), PackedInt32Array(92, 91, 90), PackedInt32Array(90, 91, 89), PackedInt32Array(93, 89, 86), PackedInt32Array(90, 93, 96), PackedInt32Array(96, 93, 97), PackedInt32Array(96, 97, 94), PackedInt32Array(94, 97, 95), PackedInt32Array(89, 93, 90), PackedInt32Array(99, 98, 92), PackedInt32Array(92, 98, 91), PackedInt32Array(100, 104, 101), PackedInt32Array(101, 104, 102), PackedInt32Array(102, 104, 103), PackedInt32Array(103, 104, 105), PackedInt32Array(105, 104, 106), PackedInt32Array(106, 104, 107), PackedInt32Array(102, 103, 108), PackedInt32Array(108, 103, 109), PackedInt32Array(111, 110, 1), PackedInt32Array(1, 110, 0), PackedInt32Array(114, 113, 112), PackedInt32Array(117, 116, 115), PackedInt32Array(115, 119, 118), PackedInt32Array(121, 120, 122), PackedInt32Array(122, 120, 81), PackedInt32Array(127, 126, 123), PackedInt32Array(123, 126, 125), PackedInt32Array(123, 125, 124), PackedInt32Array(120, 117, 81), PackedInt32Array(81, 117, 80), PackedInt32Array(114, 112, 118), PackedInt32Array(118, 112, 124), PackedInt32Array(124, 112, 123), PackedInt32Array(131, 130, 128), PackedInt32Array(128, 130, 129), PackedInt32Array(68, 82, 123), PackedInt32Array(123, 82, 127), PackedInt32Array(80, 117, 115), PackedInt32Array(131, 125, 130), PackedInt32Array(130, 125, 132), PackedInt32Array(132, 125, 126), PackedInt32Array(115, 118, 80), PackedInt32Array(80, 118, 124), PackedInt32Array(136, 135, 133), PackedInt32Array(133, 135, 134), PackedInt32Array(138, 137, 139), PackedInt32Array(139, 137, 140), PackedInt32Array(144, 143, 141), PackedInt32Array(141, 143, 142), PackedInt32Array(140, 137, 145), PackedInt32Array(145, 137, 146), PackedInt32Array(142, 146, 141), PackedInt32Array(141, 146, 148), PackedInt32Array(141, 148, 147), PackedInt32Array(144, 150, 149), PackedInt32Array(143, 144, 151), PackedInt32Array(151, 144, 152), PackedInt32Array(152, 144, 149), PackedInt32Array(146, 142, 145), PackedInt32Array(145, 142, 153), PackedInt32Array(153, 142, 154), PackedInt32Array(158, 157, 155), PackedInt32Array(155, 157, 156), PackedInt32Array(161, 160, 159), PackedInt32Array(159, 163, 162), PackedInt32Array(164, 161, 165), PackedInt32Array(165, 161, 166), PackedInt32Array(159, 162, 161), PackedInt32Array(161, 162, 167), PackedInt32Array(161, 167, 166), PackedInt32Array(169, 170, 166), PackedInt32Array(166, 170, 165), PackedInt32Array(165, 170, 168), PackedInt32Array(173, 172, 171), PackedInt32Array(101, 174, 100), PackedInt32Array(100, 174, 175), PackedInt32Array(178, 177, 176), PackedInt32Array(87, 88, 175), PackedInt32Array(179, 181, 180), PackedInt32Array(184, 183, 182), PackedInt32Array(174, 185, 175), PackedInt32Array(175, 185, 87), PackedInt32Array(184, 186, 176), PackedInt32Array(176, 186, 187), PackedInt32Array(176, 187, 178), PackedInt32Array(186, 185, 174), PackedInt32Array(189, 188, 182), PackedInt32Array(182, 188, 181), PackedInt32Array(184, 182, 186), PackedInt32Array(186, 182, 185), PackedInt32Array(185, 182, 181), PackedInt32Array(185, 181, 179), PackedInt32Array(193, 192, 190), PackedInt32Array(190, 192, 191), PackedInt32Array(50, 195, 49), PackedInt32Array(49, 195, 194), PackedInt32Array(196, 194, 195), PackedInt32Array(179, 180, 197), PackedInt32Array(197, 180, 198), PackedInt32Array(196, 199, 194), PackedInt32Array(99, 197, 98), PackedInt32Array(98, 197, 198), PackedInt32Array(195, 198, 196), PackedInt32Array(196, 198, 180), PackedInt32Array(201, 200, 202), PackedInt32Array(202, 200, 203), PackedInt32Array(203, 200, 204), PackedInt32Array(204, 200, 205), PackedInt32Array(205, 200, 206), PackedInt32Array(208, 207, 209), PackedInt32Array(209, 207, 204), PackedInt32Array(204, 207, 210), PackedInt32Array(204, 210, 203), PackedInt32Array(206, 211, 205), PackedInt32Array(212, 205, 213), PackedInt32Array(213, 205, 211), PackedInt32Array(215, 214, 216), PackedInt32Array(216, 214, 83), PackedInt32Array(83, 214, 210), PackedInt32Array(83, 210, 207), PackedInt32Array(74, 75, 84), PackedInt32Array(84, 75, 216), PackedInt32Array(84, 216, 83), PackedInt32Array(206, 217, 211), PackedInt32Array(95, 218, 94), PackedInt32Array(94, 218, 215), PackedInt32Array(215, 218, 214), PackedInt32Array(152, 210, 151), PackedInt32Array(151, 210, 214), PackedInt32Array(221, 220, 219), PackedInt32Array(209, 223, 208), PackedInt32Array(208, 223, 222), PackedInt32Array(226, 225, 224), PackedInt32Array(223, 228, 227), PackedInt32Array(227, 226, 223), PackedInt32Array(223, 226, 222), PackedInt32Array(222, 226, 229), PackedInt32Array(229, 226, 230), PackedInt32Array(230, 226, 224), PackedInt32Array(234, 233, 231), PackedInt32Array(231, 233, 232), PackedInt32Array(238, 237, 235), PackedInt32Array(235, 237, 236), PackedInt32Array(239, 243, 240), PackedInt32Array(240, 243, 241), PackedInt32Array(241, 243, 242), PackedInt32Array(245, 244, 243), PackedInt32Array(243, 244, 242), PackedInt32Array(248, 247, 246), PackedInt32Array(246, 250, 248), PackedInt32Array(248, 250, 242), PackedInt32Array(242, 250, 241), PackedInt32Array(241, 250, 249), PackedInt32Array(253, 252, 251), PackedInt32Array(255, 254, 253), PackedInt32Array(255, 253, 256), PackedInt32Array(256, 253, 251), PackedInt32Array(258, 257, 259), PackedInt32Array(259, 257, 260), PackedInt32Array(262, 261, 263), PackedInt32Array(263, 261, 264), PackedInt32Array(266, 265, 267), PackedInt32Array(267, 265, 268), PackedInt32Array(262, 263, 257), PackedInt32Array(257, 263, 268), PackedInt32Array(268, 263, 188), PackedInt32Array(268, 188, 189), PackedInt32Array(270, 269, 271), PackedInt32Array(271, 269, 264), PackedInt32Array(271, 264, 261), PackedInt32Array(265, 272, 260), PackedInt32Array(274, 273, 269), PackedInt32Array(269, 273, 264), PackedInt32Array(257, 275, 262), PackedInt32Array(250, 271, 249), PackedInt32Array(249, 271, 261), PackedInt32Array(249, 261, 276), PackedInt32Array(260, 257, 265), PackedInt32Array(265, 257, 268), PackedInt32Array(278, 277, 279), PackedInt32Array(279, 277, 280), PackedInt32Array(267, 284, 266), PackedInt32Array(266, 284, 281), PackedInt32Array(281, 284, 282), PackedInt32Array(282, 284, 283), PackedInt32Array(286, 285, 287), PackedInt32Array(287, 285, 288), PackedInt32Array(287, 288, 281), PackedInt32Array(289, 287, 282), PackedInt32Array(282, 287, 281), PackedInt32Array(290, 283, 291), PackedInt32Array(291, 283, 292), PackedInt32Array(292, 283, 284), PackedInt32Array(294, 293, 295), PackedInt32Array(295, 293, 296), PackedInt32Array(297, 296, 298), PackedInt32Array(298, 296, 301), PackedInt32Array(298, 301, 300), PackedInt32Array(298, 300, 299), PackedInt32Array(297, 304, 302), PackedInt32Array(302, 304, 303), PackedInt32Array(301, 296, 293), PackedInt32Array(201, 202, 305), PackedInt32Array(305, 202, 306), PackedInt32Array(306, 202, 304), PackedInt32Array(306, 304, 297), PackedInt32Array(306, 297, 298), PackedInt32Array(299, 307, 298), PackedInt32Array(311, 310, 308), PackedInt32Array(308, 310, 309), PackedInt32Array(313, 312, 314), PackedInt32Array(314, 312, 317), PackedInt32Array(314, 317, 316), PackedInt32Array(314, 316, 315), PackedInt32Array(321, 320, 318), PackedInt32Array(318, 320, 319), PackedInt32Array(323, 322, 324), PackedInt32Array(324, 322, 325), PackedInt32Array(213, 326, 212), PackedInt32Array(212, 326, 327), PackedInt32Array(327, 326, 129), PackedInt32Array(129, 328, 327), PackedInt32Array(330, 329, 331), PackedInt32Array(331, 329, 332), PackedInt32Array(128, 129, 329), PackedInt32Array(329, 129, 326), PackedInt32Array(329, 326, 332), PackedInt32Array(259, 335, 258), PackedInt32Array(258, 335, 333), PackedInt32Array(333, 335, 334), PackedInt32Array(240, 336, 239), PackedInt32Array(239, 336, 337), PackedInt32Array(333, 334, 336), PackedInt32Array(336, 334, 338), PackedInt32Array(338, 337, 336), PackedInt32Array(335, 339, 334), PackedInt32Array(338, 340, 337), PackedInt32Array(342, 341, 343), PackedInt32Array(343, 341, 344), PackedInt32Array(344, 341, 29), PackedInt32Array(341, 28, 29), PackedInt32Array(346, 345, 347), PackedInt32Array(347, 345, 348), PackedInt32Array(349, 348, 350), PackedInt32Array(350, 348, 351), PackedInt32Array(345, 352, 351), PackedInt32Array(348, 345, 351), PackedInt32Array(354, 353, 342), PackedInt32Array(356, 355, 354), PackedInt32Array(356, 354, 343), PackedInt32Array(343, 354, 342), PackedInt32Array(358, 357, 359), PackedInt32Array(359, 357, 360), PackedInt32Array(357, 361, 360), PackedInt32Array(359, 360, 111), PackedInt32Array(111, 360, 110), PackedInt32Array(110, 360, 362), PackedInt32Array(363, 355, 364), PackedInt32Array(364, 355, 356), PackedInt32Array(364, 356, 360), PackedInt32Array(360, 361, 364)]
+geometry_parsed_geometry_type = 1
+agent_radius = 0.25
+agent_max_slope = 85.0
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_m3tok"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m3tok"]
+albedo_color = Color(4.4520945e-07, 0.22321275, 0.08154865, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7dj5k"]
+material = SubResource("StandardMaterial3D_m3tok")
+size = Vector2(1000, 1000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wo82r"]
+size = Vector3(150, 0.15, 150)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_80a12"]
+size = Vector3(1.875, 1, 4.7374115)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bqvky"]
+size = Vector3(5.605896, 3.0527344, 7.575348)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cn1mh"]
+font_size = 38
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.5882353)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="Animation" id="Animation_jq455"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6n5qr"]
+resource_name = "fade"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xlbl2"]
+_data = {
+&"RESET": SubResource("Animation_jq455"),
+&"fade": SubResource("Animation_6n5qr")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wo82r"]
+bg_color = Color(0, 0, 0, 0.231373)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_hr08i"]
+font = ExtResource("22_hr08i")
+font_size = 100
+font_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w0j3f"]
+font = ExtResource("22_hr08i")
+font_size = 65
+font_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_m2ffa"]
+color = Color(1, 1, 1, 1)
+thickness = 10
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_g41fg"]
+color = Color(0.266703, 0.48486, 1, 1)
+thickness = 10
+
+[sub_resource type="Theme" id="Theme_hr08i"]
+default_font = ExtResource("22_hr08i")
+default_font_size = 65
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8srl7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxnf1"]
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+
+[node name="Main" type="Node" node_paths=PackedStringArray("bobby", "valeria", "player", "taskbar_label", "black_screen", "black_screen_anim", "area_barrier_stage1")]
+process_mode = 3
+script = ExtResource("1_ex4nn")
+dialogue_resource = ExtResource("2_fqo0s")
+bobby = NodePath("Entity/e_bobby")
+valeria = NodePath("Entity/e_valeria")
+player = NodePath("Entity/Player")
+taskbar_label = NodePath("CanvasLayer/TaskBar/VBoxContainer/task")
+black_screen = NodePath("CanvasLayer/BlackScreen")
+black_screen_anim = NodePath("CanvasLayer/BlackScreen/AnimationPlayer")
+area_barrier_stage1 = NodePath("Trigger/Area_stage1")
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Environment" type="Node3D" parent="World"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World/Environment"]
+environment = SubResource("Environment_pcnys")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World/Environment"]
+transform = Transform3D(-0.80757445, -0.54983777, -0.21331248, 0.04685862, -0.42036682, 0.9061436, -0.5879014, 0.7217828, 0.36524218, 0, 23.727104, 0)
+light_energy = 0.001
+shadow_enabled = true
+shadow_transmittance_bias = 1.04
+
+[node name="Objects" type="Node3D" parent="World"]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="World/Objects"]
+navigation_mesh = SubResource("NavigationMesh_vib1c")
+
+[node name="house" parent="World/Objects/NavigationRegion3D" instance=ExtResource("7_32bnh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0143127, -2.3841858e-07, 4.15376)
+
+[node name="Interactable_Objects" type="Node3D" parent="World/Objects/NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7132921, 0)
+
+[node name="Fridge" parent="World/Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("8_xcr4a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.599342, 1.7538561, -7.2315745)
+
+[node name="Battery" parent="World/Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("9_336tt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.617964, 5.474397, -6.276807)
+
+[node name="Battery2" parent="World/Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("9_336tt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.688787, 5.8120327, 7.2828007)
+
+[node name="Generator" parent="World/Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("10_rocqp")]
+transform = Transform3D(0.649519, 0, -0.375, 0, 0.75, 0, 0.375, 0, 0.649519, 7.9156594, 0.77129436, 5.4157743)
+
+[node name="Microwave" parent="World/Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("11_bxxpn")]
+transform = Transform3D(0.34811932, 0, -0.3589052, 0, 0.5, 0, 0.3589052, 0, 0.34811932, -12.917218, 2.7413883, -7.112648)
+
+[node name="saklar" parent="World/Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("21_od5ga")]
+transform = Transform3D(0, 0, 0.049999997, 0, 0.05, 0, -0.049999997, 0, 0, -2.3567524, 6.1563525, 5.6375246)
+
+[node name="hideable_objects" type="Node3D" parent="World/Objects/NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6741376, 0)
+
+[node name="HO_Wardrobe" parent="World/Objects/NavigationRegion3D/hideable_objects" instance=ExtResource("12_blco8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.429568, 1.7750708, 11.192756)
+
+[node name="HO_Wardrobe2" parent="World/Objects/NavigationRegion3D/hideable_objects" instance=ExtResource("12_blco8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.247676, 1.7750708, -3.471159)
+
+[node name="HO_Wardrobe3" parent="World/Objects/NavigationRegion3D/hideable_objects" instance=ExtResource("12_blco8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.052634, 0.8272358, 7.7699556)
+
+[node name="Bed" parent="World/Objects/NavigationRegion3D/hideable_objects" instance=ExtResource("13_poucm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.0199585, 1.790148, -1.8937254)
+
+[node name="Bed2" parent="World/Objects/NavigationRegion3D/hideable_objects" instance=ExtResource("13_poucm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.734258, 4.772349, 4.344683)
+
+[node name="World Plane" type="StaticBody3D" parent="World/Objects/NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06836963, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Objects/NavigationRegion3D/World Plane"]
+shape = SubResource("WorldBoundaryShape3D_m3tok")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Objects/NavigationRegion3D/World Plane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -0.1966381)
+mesh = SubResource("PlaneMesh_7dj5k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="World/Objects/NavigationRegion3D/World Plane"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Objects/NavigationRegion3D/World Plane/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07563965, 0)
+shape = SubResource("BoxShape3D_wo82r")
+
+[node name="other_objects" type="Node3D" parent="World/Objects/NavigationRegion3D"]
+
+[node name="Monitor" parent="World/Objects/NavigationRegion3D/other_objects" instance=ExtResource("22_ss7x6")]
+transform = Transform3D(0.9113171, 0, 0.4117052, 0, 1, 0, -0.4117052, 0, 0.9113171, 8.958573, 5.104447, 5.929947)
+
+[node name="Monitor2" parent="World/Objects/NavigationRegion3D/other_objects" instance=ExtResource("22_ss7x6")]
+transform = Transform3D(0.92935836, 0, -0.36917916, 0, 1, 0, 0.36917916, 0, 0.92935836, 8.991125, 5.104447, 7.4333844)
+
+[node name="Roads" type="Node3D" parent="World/Objects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.103652, 0)
+
+[node name="road" parent="World/Objects/Roads" instance=ExtResource("15_88b77")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, -3.1094778, 0.42484117, 27.585217)
+
+[node name="road2" parent="World/Objects/Roads" instance=ExtResource("15_88b77")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 52.113632, 0.42484117, 27.585217)
+
+[node name="road3" parent="World/Objects/Roads" instance=ExtResource("15_88b77")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 107.45258, 0.42484117, 27.585217)
+
+[node name="road4" parent="World/Objects/Roads" instance=ExtResource("15_88b77")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 162.67569, 0.42484117, 27.585217)
+
+[node name="road5" parent="World/Objects/Roads" instance=ExtResource("15_88b77")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, -112.849075, 0.42484117, 27.585217)
+
+[node name="road6" parent="World/Objects/Roads" instance=ExtResource("15_88b77")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, -57.62597, 0.42484117, 27.585217)
+
+[node name="Lights" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6132636, -0.65576863, 0)
+script = ExtResource("15_w0j3f")
+
+[node name="lampu" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -6.223993, 7.790011, 6.0589495)
+
+[node name="lampu2" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -6.223993, 7.790011, 0.85623026)
+
+[node name="lampu3" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -7.1537433, 7.790011, -4.482838)
+
+[node name="lampu4" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 2.1661887, 7.790011, -4.482838)
+
+[node name="lampu5" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 2.1661887, 7.804226, 3.2858915)
+
+[node name="lampu6" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 8.94898, 7.790011, 8.58334)
+
+[node name="lampu7" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 9.749701, 7.790011, 2.0905168)
+
+[node name="lampu8" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 9.982769, 7.7947526, -3.6703463)
+
+[node name="lampu9" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 3.3755581, 7.7759156, 11.612744)
+
+[node name="lampu10" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -7.3467755, 7.790011, 11.612744)
+
+[node name="lampu11" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -7.3467755, 4.697571, 11.612744)
+
+[node name="lampu12" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -7.127478, 4.697571, -4.092309)
+
+[node name="lampu13" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -6.771506, 4.697571, 0.81539893)
+
+[node name="lampu14" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.4682114, 4.697571, 0.25222993)
+
+[node name="lampu15" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 3.3059506, 4.697571, 8.152397)
+
+[node name="lampu16" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -2.353239, 4.697571, 4.776634)
+
+[node name="lampu17" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 8.868292, 4.697571, 8.509265)
+
+[node name="lampu18" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 8.919914, 4.697571, -1.7489462)
+
+[node name="lampu19" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 6.670284, 4.697571, -6.8104987)
+
+[node name="lampu20" parent="World/Lights" instance=ExtResource("14_q5q4t")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 8.763685, 4.697571, 2.5769873)
+
+[node name="Entity" type="Node3D" parent="."]
+
+[node name="Player" parent="Entity" node_paths=PackedStringArray("popUpText") instance=ExtResource("4_w0j3f")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -11.275372, 1.0514615, 12.342666)
+collision_layer = 2
+can_freefly = true
+popUpText = NodePath("../../CanvasLayer/OtherUI/PopUpText")
+
+[node name="e_bobby" parent="Entity" node_paths=PackedStringArray("patrol_points", "player", "game_over") instance=ExtResource("5_35rai")]
+transform = Transform3D(0.088146746, 0, 0.9961075, 0, 1, 0, -0.9961075, 0, 0.088146746, 7.212949, 0.027719378, 12.11991)
+wall_min_slide_angle = 0.08726646
+floor_constant_speed = false
+floor_max_angle = 1.4835298
+patrol_points = [NodePath("../../Enemy_Patrol_Marker/RTamu"), NodePath("../../Enemy_Patrol_Marker/Balkon"), NodePath("../../Enemy_Patrol_Marker/LR"), NodePath("../../Enemy_Patrol_Marker/Kamar1"), NodePath("../../Enemy_Patrol_Marker/CCTV"), NodePath("../../Enemy_Patrol_Marker/KMandi1"), NodePath("../../Enemy_Patrol_Marker/Gudang"), NodePath("../../Enemy_Patrol_Marker/Garasi"), NodePath("../../Enemy_Patrol_Marker/KMandi2"), NodePath("../../Enemy_Patrol_Marker/Dapur"), NodePath("../../Enemy_Patrol_Marker/ParkirLuar"), NodePath("../../Enemy_Patrol_Marker/Cuci"), NodePath("../../Enemy_Patrol_Marker/DepanTangga"), NodePath("../../Enemy_Patrol_Marker/Kamar2")]
+player = NodePath("../Player")
+game_over = NodePath("../../CanvasLayer/GameOver")
+is_patrol = false
+
+[node name="e_valeria" parent="Entity" node_paths=PackedStringArray("patrol_points", "player", "game_over") instance=ExtResource("6_tpawp")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 26.801897, 0, 34.884693)
+wall_min_slide_angle = 0.08726646
+floor_constant_speed = false
+floor_max_angle = 1.4835298
+patrol_points = [NodePath("../../Enemy_Patrol_Marker/ParkirLuar"), NodePath("../../Enemy_Patrol_Marker/Garasi"), NodePath("../../Enemy_Patrol_Marker/KMandi1"), NodePath("../../Enemy_Patrol_Marker/RTamu"), NodePath("../../Enemy_Patrol_Marker/Dapur"), NodePath("../../Enemy_Patrol_Marker/LR"), NodePath("../../Enemy_Patrol_Marker/Kamar1"), NodePath("../../Enemy_Patrol_Marker/DepanTangga"), NodePath("../../Enemy_Patrol_Marker/Kamar2"), NodePath("../../Enemy_Patrol_Marker/KMandi2"), NodePath("../../Enemy_Patrol_Marker/Balkon"), NodePath("../../Enemy_Patrol_Marker/Cuci"), NodePath("../../Enemy_Patrol_Marker/CCTV"), NodePath("../../Enemy_Patrol_Marker/Gudang")]
+player = NodePath("../Player")
+game_over = NodePath("../../CanvasLayer/GameOver")
+
+[node name="Trigger" type="Node3D" parent="."]
+
+[node name="Area_stage1" type="Area3D" parent="Trigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2026014, 4.9547844, -4.9497995)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("20_mflew")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Trigger/Area_stage1"]
+shape = SubResource("BoxShape3D_80a12")
+
+[node name="trigger_stage2" type="Area3D" parent="Trigger"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 5.4921145, 1.9770575, 6.9707603)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger/trigger_stage2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042623043, -0.20996094, 1.9855595)
+shape = SubResource("BoxShape3D_bqvky")
+
+[node name="Enemy_Patrol_Marker" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.438065, -0.04206562, 0)
+
+[node name="ParkirLuar" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -28.115746, 1.9338231, 15.631383)
+
+[node name="Garasi" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -15.042143, 0.8737086, 10.510257)
+
+[node name="KMandi1" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -26.85136, 1.9741924, 4.7758026)
+
+[node name="RTamu" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -32.64743, 1.9338231, 8.226142)
+
+[node name="Dapur" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -31.396719, 1.9338229, -4.3344507)
+
+[node name="LR" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -23.932364, 1.9338231, -2.9790697)
+
+[node name="Kamar1" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -14.836907, 1.9338229, -2.0384562)
+
+[node name="DepanTangga" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -20.036171, 5.1103787, -6.7297015)
+
+[node name="Kamar2" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -29.34193, 5.2306876, 6.2849436)
+
+[node name="KMandi2" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -14.087928, 5.2755823, -4.8680563)
+
+[node name="Balkon" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -27.717278, 5.520246, 11.758127)
+
+[node name="Cuci" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -14.298458, 4.938204, 2.5812073)
+
+[node name="CCTV" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -15.331133, 5.019267, 9.590824)
+
+[node name="Gudang" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -30.523941, 5.2633514, -4.57287)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameOver" parent="CanvasLayer" instance=ExtResource("16_bircr")]
+visible = false
+
+[node name="GameWin" parent="CanvasLayer" instance=ExtResource("17_8yf16")]
+visible = false
+
+[node name="OtherUI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PopUpText" type="Label" parent="CanvasLayer/OtherUI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = 214.0
+offset_right = 49.0
+offset_bottom = 267.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TEXT!"
+label_settings = SubResource("LabelSettings_cn1mh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TaskBar" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 25.0
+offset_right = 603.0
+offset_bottom = 289.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/TaskBar"]
+layout_mode = 0
+offset_right = 434.0
+offset_bottom = 292.0
+
+[node name="task" type="Label" parent="CanvasLayer/TaskBar/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Test"
+label_settings = SubResource("LabelSettings_cn1mh")
+
+[node name="BlackScreen" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/BlackScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/BlackScreen"]
+libraries = {
+&"": SubResource("AnimationLibrary_xlbl2")
+}
+
+[node name="GameSettings" type="Panel" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -814.0
+offset_top = -429.0
+offset_right = 814.0
+offset_bottom = 429.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wo82r")
+script = ExtResource("18_svcu1")
+
+[node name="TitleTxt" type="Label" parent="CanvasLayer/GameSettings"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -197.0
+offset_top = 50.0
+offset_right = 197.0
+offset_bottom = 151.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 100
+text = "Settings"
+label_settings = SubResource("LabelSettings_hr08i")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsContainer" type="VBoxContainer" parent="CanvasLayer/GameSettings"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -412.0
+offset_top = -239.0
+offset_right = 412.0
+offset_bottom = 239.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="MusicContainer" type="HBoxContainer" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Txt" type="Label" parent="CanvasLayer/GameSettings/SettingsContainer/MusicContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Music"
+label_settings = SubResource("LabelSettings_w0j3f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="CanvasLayer/GameSettings/SettingsContainer/MusicContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxLine_m2ffa")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_g41fg")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_g41fg")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SFXContainer" type="HBoxContainer" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="Txt" type="Label" parent="CanvasLayer/GameSettings/SettingsContainer/SFXContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "SFX"
+label_settings = SubResource("LabelSettings_w0j3f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="CanvasLayer/GameSettings/SettingsContainer/SFXContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxLine_m2ffa")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_g41fg")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_g41fg")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="FullscreenControl" type="CheckButton" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+theme = SubResource("Theme_hr08i")
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8srl7")
+text = "Fullscreen"
+
+[node name="Return_Button" type="Button" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_hr08i")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.196078, 0.196078, 0.196078, 1)
+theme_override_colors/font_hover_color = Color(0.592157, 0.592157, 0.592157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_bxnf1")
+text = "Return"
+
+[node name="BackToMainMenu_Button" type="Button" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_hr08i")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.196078, 0.196078, 0.196078, 1)
+theme_override_colors/font_hover_color = Color(0.592157, 0.592157, 0.592157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_bxnf1")
+text = "Back to Main Menu"
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="GameManager" type="Node" parent="Systems" node_paths=PackedStringArray("timer", "game_Win_UI", "other_UI")]
+script = ExtResource("19_elput")
+scene_path = "res://scenes/main_menu.tscn"
+timer = NodePath("Timer")
+game_Win_UI = NodePath("../../CanvasLayer/GameWin")
+other_UI = NodePath("../../CanvasLayer/OtherUI")
+
+[node name="Timer" type="Timer" parent="Systems/GameManager"]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="body_entered" from="Trigger/trigger_stage2" to="." method="_on_trigger_stage_2_body_entered"]
+[connection signal="value_changed" from="CanvasLayer/GameSettings/SettingsContainer/MusicContainer/MusicSlider" to="CanvasLayer/GameSettings" method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/GameSettings/SettingsContainer/SFXContainer/SFXSlider" to="CanvasLayer/GameSettings" method="_on_sfx_slider_value_changed"]
+[connection signal="toggled" from="CanvasLayer/GameSettings/SettingsContainer/FullscreenControl" to="CanvasLayer/GameSettings" method="_on_fullscreen_control_toggled"]
+[connection signal="pressed" from="CanvasLayer/GameSettings/SettingsContainer/Return_Button" to="CanvasLayer/GameSettings" method="_on_return_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameSettings/SettingsContainer/BackToMainMenu_Button" to="CanvasLayer/GameSettings" method="_on_back_to_main_menu_button_pressed"]
+[connection signal="timeout" from="Systems/GameManager/Timer" to="Systems/GameManager" method="_on_timer_timeout"]

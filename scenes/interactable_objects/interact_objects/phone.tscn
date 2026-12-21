@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckkcjaxxo6eh2"]
+
+[ext_resource type="PackedScene" uid="uid://bulb2uj4m6k4y" path="res://scenes/interactable_objects/interact_objects/interact_object.tscn" id="1_5jir0"]
+[ext_resource type="PackedScene" uid="uid://c1vf1u1lkumnh" path="res://scenes/object_assets/phone.tscn" id="2_3w13a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iutih"]
+size = Vector3(0.3642578, 0.16894531, 0.6044922)
+
+[node name="Phone" instance=ExtResource("1_5jir0")]
+object_name = "Phone"
+
+[node name="Interact_Collision" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.084472656, 0)
+shape = SubResource("BoxShape3D_iutih")
+
+[node name="Mesh_Placeholder" parent="." index="1"]
+visible = false
+
+[node name="phone" parent="." index="2" instance=ExtResource("2_3w13a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03764067, 0)
