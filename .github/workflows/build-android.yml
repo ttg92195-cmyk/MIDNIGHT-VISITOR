@@ -73,8 +73,6 @@ jobs:
           echo "sdk=$ANDROID_HOME java=$JAVA_HOME"
           mkdir -p ~/.config/godot
           cat > ~/.config/godot/editor_settings-4.tres <<EOF
-          config_version=5
-
           [export]
 
           android/java_sdk_path="${JAVA_HOME}"
