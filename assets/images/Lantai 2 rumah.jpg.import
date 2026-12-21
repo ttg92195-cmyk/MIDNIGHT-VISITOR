@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://wmdxmwxaatxh"
 path.s3tc="res://.godot/imported/Lantai 2 rumah.jpg-2713a39648fdacce80d668b89dda1f11.s3tc.ctex"
+path.etc2="res://.godot/imported/Lantai 2 rumah.jpg-2713a39648fdacce80d668b89dda1f11.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/Lantai 2 rumah.jpg"
-dest_files=["res://.godot/imported/Lantai 2 rumah.jpg-2713a39648fdacce80d668b89dda1f11.s3tc.ctex"]
+dest_files=["res://.godot/imported/Lantai 2 rumah.jpg-2713a39648fdacce80d668b89dda1f11.s3tc.ctex", "res://.godot/imported/Lantai 2 rumah.jpg-2713a39648fdacce80d668b89dda1f11.etc2.ctex"]
 
 [params]
 

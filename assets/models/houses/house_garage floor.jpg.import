@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://5181xtomd0jp"
 path.s3tc="res://.godot/imported/house_garage floor.jpg-99979bdfff724cf19546406d6b10973e.s3tc.ctex"
+path.etc2="res://.godot/imported/house_garage floor.jpg-99979bdfff724cf19546406d6b10973e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/houses/house_garage floor.jpg"
-dest_files=["res://.godot/imported/house_garage floor.jpg-99979bdfff724cf19546406d6b10973e.s3tc.ctex"]
+dest_files=["res://.godot/imported/house_garage floor.jpg-99979bdfff724cf19546406d6b10973e.s3tc.ctex", "res://.godot/imported/house_garage floor.jpg-99979bdfff724cf19546406d6b10973e.etc2.ctex"]
 
 [params]
 

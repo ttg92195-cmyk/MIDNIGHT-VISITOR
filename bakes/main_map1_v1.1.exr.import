@@ -4,15 +4,16 @@ importer="2d_array_texture"
 type="CompressedTexture2DArray"
 uid="uid://bb3b5poamrnjm"
 path.bptc="res://.godot/imported/main_map1_v1.1.exr-1fc1325a03a0990bbb0c8efe7262d812.bptc.ctexarray"
+path.astc="res://.godot/imported/main_map1_v1.1.exr-1fc1325a03a0990bbb0c8efe7262d812.astc.ctexarray"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://bakes/main_map1_v1.1.exr"
-dest_files=["res://.godot/imported/main_map1_v1.1.exr-1fc1325a03a0990bbb0c8efe7262d812.bptc.ctexarray"]
+dest_files=["res://.godot/imported/main_map1_v1.1.exr-1fc1325a03a0990bbb0c8efe7262d812.bptc.ctexarray", "res://.godot/imported/main_map1_v1.1.exr-1fc1325a03a0990bbb0c8efe7262d812.astc.ctexarray"]
 
 [params]
 

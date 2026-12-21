@@ -4,6 +4,7 @@ extends Control
 @export var game_scene: PackedScene
 
 var skip:bool = false
+var _switched:bool = false
 
 func _ready() -> void:
 	animation()
@@ -16,8 +17,9 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		skip = true
-	
-	if skip == true:
+
+	if skip == true and not _switched:
+		_switched = true  # guard: change_scene must run only once
 		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 func animation():

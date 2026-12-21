@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://27k10ai53i7m"
 path.s3tc="res://.godot/imported/fench_0092-natural-wood-fence-texture-seamless.jpg-b5652fe24f9ac134ebf7f1fb31cd4b48.s3tc.ctex"
+path.etc2="res://.godot/imported/fench_0092-natural-wood-fence-texture-seamless.jpg-b5652fe24f9ac134ebf7f1fb31cd4b48.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/Enviroment/Fence/fench_0092-natural-wood-fence-texture-seamless.jpg"
-dest_files=["res://.godot/imported/fench_0092-natural-wood-fence-texture-seamless.jpg-b5652fe24f9ac134ebf7f1fb31cd4b48.s3tc.ctex"]
+dest_files=["res://.godot/imported/fench_0092-natural-wood-fence-texture-seamless.jpg-b5652fe24f9ac134ebf7f1fb31cd4b48.s3tc.ctex", "res://.godot/imported/fench_0092-natural-wood-fence-texture-seamless.jpg-b5652fe24f9ac134ebf7f1fb31cd4b48.etc2.ctex"]
 
 [params]
 

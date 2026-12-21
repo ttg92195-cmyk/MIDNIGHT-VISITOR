@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dckl6toiiqxc5"
 path.s3tc="res://.godot/imported/paper_0021_color_1k.jpg-0f504ca3b0d9051009db79fb4baf19e9.s3tc.ctex"
+path.etc2="res://.godot/imported/paper_0021_color_1k.jpg-0f504ca3b0d9051009db79fb4baf19e9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/models/objects/kardus/paper_0021_color_1k.jpg"
-dest_files=["res://.godot/imported/paper_0021_color_1k.jpg-0f504ca3b0d9051009db79fb4baf19e9.s3tc.ctex"]
+dest_files=["res://.godot/imported/paper_0021_color_1k.jpg-0f504ca3b0d9051009db79fb4baf19e9.s3tc.ctex", "res://.godot/imported/paper_0021_color_1k.jpg-0f504ca3b0d9051009db79fb4baf19e9.etc2.ctex"]
 
 [params]
 

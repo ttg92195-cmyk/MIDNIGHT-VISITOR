@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3ht8aarqe0yu"
 path.s3tc="res://.godot/imported/house_v3_lantai kayu.jpg-23ff068b68d45e847675184d11541ddf.s3tc.ctex"
+path.etc2="res://.godot/imported/house_v3_lantai kayu.jpg-23ff068b68d45e847675184d11541ddf.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/houses/house_v3_lantai kayu.jpg"
-dest_files=["res://.godot/imported/house_v3_lantai kayu.jpg-23ff068b68d45e847675184d11541ddf.s3tc.ctex"]
+dest_files=["res://.godot/imported/house_v3_lantai kayu.jpg-23ff068b68d45e847675184d11541ddf.s3tc.ctex", "res://.godot/imported/house_v3_lantai kayu.jpg-23ff068b68d45e847675184d11541ddf.etc2.ctex"]
 
 [params]
 

@@ -24,7 +24,9 @@ func show_main_menu() -> void:
 func _on_start_button_pressed() -> void:
 	if game_scene_path:
 		AudioManager.stop_music()
-		get_tree().change_scene_to_file(game_scene_path)
+		# Load through the loading screen (threaded, with progress bar).
+		Global.pending_game_scene_path = game_scene_path
+		get_tree().change_scene_to_file("res://scenes/loading_screen.tscn")
 	else:
 		print("No game scene assigned.")
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://buxihdq10edob"
 path.s3tc="res://.godot/imported/valeria_Pants Base Color.png-1aaefb51f50446adde4142f48282a6f3.s3tc.ctex"
+path.etc2="res://.godot/imported/valeria_Pants Base Color.png-1aaefb51f50446adde4142f48282a6f3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/valeria_Pants Base Color.png"
-dest_files=["res://.godot/imported/valeria_Pants Base Color.png-1aaefb51f50446adde4142f48282a6f3.s3tc.ctex"]
+dest_files=["res://.godot/imported/valeria_Pants Base Color.png-1aaefb51f50446adde4142f48282a6f3.s3tc.ctex", "res://.godot/imported/valeria_Pants Base Color.png-1aaefb51f50446adde4142f48282a6f3.etc2.ctex"]
 
 [params]
 

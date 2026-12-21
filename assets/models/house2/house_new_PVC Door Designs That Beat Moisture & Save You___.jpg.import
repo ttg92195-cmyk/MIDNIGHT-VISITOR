@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj83rjb0ng7je"
 path.s3tc="res://.godot/imported/house_new_PVC Door Designs That Beat Moisture & Save You___.jpg-f70543e8cbe83617e29ca952a6d47224.s3tc.ctex"
+path.etc2="res://.godot/imported/house_new_PVC Door Designs That Beat Moisture & Save You___.jpg-f70543e8cbe83617e29ca952a6d47224.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/house2/house_new_PVC Door Designs That Beat Moisture & Save You___.jpg"
-dest_files=["res://.godot/imported/house_new_PVC Door Designs That Beat Moisture & Save You___.jpg-f70543e8cbe83617e29ca952a6d47224.s3tc.ctex"]
+dest_files=["res://.godot/imported/house_new_PVC Door Designs That Beat Moisture & Save You___.jpg-f70543e8cbe83617e29ca952a6d47224.s3tc.ctex", "res://.godot/imported/house_new_PVC Door Designs That Beat Moisture & Save You___.jpg-f70543e8cbe83617e29ca952a6d47224.etc2.ctex"]
 
 [params]
 

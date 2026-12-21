@@ -1,6 +1,7 @@
 extends Node
 
 var mouse_captured := false
+var pending_game_scene_path := ""   # scene the loading screen should open next
 
 var battery_count : int = 0
 var lampu_mati : int = 0

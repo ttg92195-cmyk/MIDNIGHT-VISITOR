@@ -102,9 +102,9 @@ stretch_mode = 6
 [node name="Title_TextureRect" type="TextureRect" parent="Panel"]
 layout_mode = 0
 offset_left = 74.0
-offset_top = -14.0
-offset_right = 1053.6421
-offset_bottom = 315.0
+offset_top = 24.0
+offset_right = 734.0
+offset_bottom = 246.0
 texture = ExtResource("3_oa1go")
 
 [node name="TitleText" type="Label" parent="Panel"]
@@ -298,6 +298,12 @@ theme = SubResource("Theme_lgwnu")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_16hvj")
 text = "Fullscreen"
 
+[node name="MetricsControl" type="CheckButton" parent="Panel/Settings/SettingsContainer"]
+layout_mode = 2
+theme = SubResource("Theme_lgwnu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_16hvj")
+text = "Performance Metrics (FPS)"
+
 [node name="Back_Button" type="Button" parent="Panel/Settings/SettingsContainer"]
 layout_mode = 2
 size_flags_vertical = 3
@@ -410,5 +416,6 @@ text = "Back"
 [connection signal="value_changed" from="Panel/Settings/SettingsContainer/MusicContainer/MusicSlider" to="Panel/Settings" method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="Panel/Settings/SettingsContainer/SFXContainer/SFXSlider" to="Panel/Settings" method="_on_sfx_slider_value_changed"]
 [connection signal="toggled" from="Panel/Settings/SettingsContainer/FullscreenControl" to="Panel/Settings" method="_on_fullscreen_control_toggled"]
+[connection signal="toggled" from="Panel/Settings/SettingsContainer/MetricsControl" to="Panel/Settings" method="_on_metrics_control_toggled"]
 [connection signal="pressed" from="Panel/Settings/SettingsContainer/Back_Button" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="Panel/Credits/VBoxContainer/Back_Button2" to="." method="_on_back_button_pressed"]

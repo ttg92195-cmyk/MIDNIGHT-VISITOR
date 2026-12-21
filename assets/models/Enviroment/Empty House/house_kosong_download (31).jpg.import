@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bj6djyjs4bqii"
 path.s3tc="res://.godot/imported/house_kosong_download (31).jpg-6ad3c93b3fb67a4a515ef0a41d25c3c4.s3tc.ctex"
+path.etc2="res://.godot/imported/house_kosong_download (31).jpg-6ad3c93b3fb67a4a515ef0a41d25c3c4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/Enviroment/Empty House/house_kosong_download (31).jpg"
-dest_files=["res://.godot/imported/house_kosong_download (31).jpg-6ad3c93b3fb67a4a515ef0a41d25c3c4.s3tc.ctex"]
+dest_files=["res://.godot/imported/house_kosong_download (31).jpg-6ad3c93b3fb67a4a515ef0a41d25c3c4.s3tc.ctex", "res://.godot/imported/house_kosong_download (31).jpg-6ad3c93b3fb67a4a515ef0a41d25c3c4.etc2.ctex"]
 
 [params]
 

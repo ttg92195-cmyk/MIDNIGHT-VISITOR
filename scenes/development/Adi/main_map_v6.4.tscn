@@ -209,7 +209,7 @@ environment = SubResource("Environment_pcnys")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World/Shader"]
 transform = Transform3D(-0.80757445, -0.54983777, -0.21331248, 0.04685862, -0.42036682, 0.9061436, -0.5879014, 0.7217828, 0.36524218, 0, 23.727104, 0)
 light_energy = 0.001
-shadow_enabled = true
+shadow_enabled = false
 shadow_transmittance_bias = 1.04
 
 [node name="Entity" type="Node3D" parent="World"]
@@ -1876,6 +1876,12 @@ theme = SubResource("Theme_lgwnu")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_8srl7")
 text = "Fullscreen"
 
+[node name="MetricsControl" type="CheckButton" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+theme = SubResource("Theme_lgwnu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8srl7")
+text = "Performance Metrics (FPS)"
+
 [node name="Return_Button" type="Button" parent="CanvasLayer/GameSettings/SettingsContainer"]
 layout_mode = 2
 size_flags_vertical = 3
@@ -1967,6 +1973,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7289376, 1.202134, -2.9963
 [connection signal="value_changed" from="CanvasLayer/GameSettings/SettingsContainer/MusicContainer/MusicSlider" to="CanvasLayer/GameSettings" method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/GameSettings/SettingsContainer/SFXContainer/SFXSlider" to="CanvasLayer/GameSettings" method="_on_sfx_slider_value_changed"]
 [connection signal="toggled" from="CanvasLayer/GameSettings/SettingsContainer/FullscreenControl" to="CanvasLayer/GameSettings" method="_on_fullscreen_control_toggled"]
+[connection signal="toggled" from="CanvasLayer/GameSettings/SettingsContainer/MetricsControl" to="CanvasLayer/GameSettings" method="_on_metrics_control_toggled"]
 [connection signal="pressed" from="CanvasLayer/GameSettings/SettingsContainer/Return_Button" to="CanvasLayer/GameSettings" method="_on_return_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/GameSettings/SettingsContainer/BackToMainMenu_Button" to="CanvasLayer/GameSettings" method="_on_back_to_main_menu_button_pressed"]
 [connection signal="timeout" from="Systems/GameManager/Timer" to="Systems/GameManager" method="_on_timer_timeout"]

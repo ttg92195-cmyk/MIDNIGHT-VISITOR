@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://drupaw5dcckcs"
 path.s3tc="res://.godot/imported/pinecone_Pine_Realistic_Tree_PNG_Clip_Art-1099.png-31c92052d03f6ff71de812a28a08fa50.s3tc.ctex"
+path.etc2="res://.godot/imported/pinecone_Pine_Realistic_Tree_PNG_Clip_Art-1099.png-31c92052d03f6ff71de812a28a08fa50.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/Enviroment/Pinecone Tree/pinecone_Pine_Realistic_Tree_PNG_Clip_Art-1099.png"
-dest_files=["res://.godot/imported/pinecone_Pine_Realistic_Tree_PNG_Clip_Art-1099.png-31c92052d03f6ff71de812a28a08fa50.s3tc.ctex"]
+dest_files=["res://.godot/imported/pinecone_Pine_Realistic_Tree_PNG_Clip_Art-1099.png-31c92052d03f6ff71de812a28a08fa50.s3tc.ctex", "res://.godot/imported/pinecone_Pine_Realistic_Tree_PNG_Clip_Art-1099.png-31c92052d03f6ff71de812a28a08fa50.etc2.ctex"]
 
 [params]
 

@@ -63,8 +63,13 @@ var mutation_cooldown: Timer = Timer.new()
 
 
 func _ready() -> void:
+	add_to_group("dialogue_balloon")  # lets touch controls know a balloon is open
 	balloon.hide()
-	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
+	var dm := get_node_or_null("/root/DialogueManager")
+	if dm == null and Engine.has_singleton("DialogueManager"):
+		dm = Engine.get_singleton("DialogueManager")
+	if dm != null:
+		dm.mutated.connect(_on_mutated)
 
 	# If the responses menu doesn't have a next action set, use this one
 	if responses_menu.next_action.is_empty():
@@ -184,7 +189,9 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 	# When there are no response options the balloon itself is the clickable thing
 	get_viewport().set_input_as_handled()
 
-	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+	# Touch taps (also when mouse emulation is off) and mouse clicks advance.
+	if (event is InputEventScreenTouch and event.is_pressed()) \
+			or (event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT):
 		next(dialogue_line.next_id)
 	elif event.is_action_pressed(next_action) and get_viewport().gui_get_focus_owner() == balloon:
 		next(dialogue_line.next_id)

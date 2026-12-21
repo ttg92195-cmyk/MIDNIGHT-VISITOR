@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgan1v5wiq441"
 path.s3tc="res://.godot/imported/rak dapur_360_F_228680721_gGbh5ylrMPMikdBIzWb8N1yGBLg8dmu9.jpg-7f9bac70bcba88375d1ee8d4db43014f.s3tc.ctex"
+path.etc2="res://.godot/imported/rak dapur_360_F_228680721_gGbh5ylrMPMikdBIzWb8N1yGBLg8dmu9.jpg-7f9bac70bcba88375d1ee8d4db43014f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/objects/rak dapur_360_F_228680721_gGbh5ylrMPMikdBIzWb8N1yGBLg8dmu9.jpg"
-dest_files=["res://.godot/imported/rak dapur_360_F_228680721_gGbh5ylrMPMikdBIzWb8N1yGBLg8dmu9.jpg-7f9bac70bcba88375d1ee8d4db43014f.s3tc.ctex"]
+dest_files=["res://.godot/imported/rak dapur_360_F_228680721_gGbh5ylrMPMikdBIzWb8N1yGBLg8dmu9.jpg-7f9bac70bcba88375d1ee8d4db43014f.s3tc.ctex", "res://.godot/imported/rak dapur_360_F_228680721_gGbh5ylrMPMikdBIzWb8N1yGBLg8dmu9.jpg-7f9bac70bcba88375d1ee8d4db43014f.etc2.ctex"]
 
 [params]
 
