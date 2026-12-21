@@ -92,9 +92,9 @@ jobs:
 
       - name: Export release APK
         run: |
-          sed -i 's|keystore/release=""|keystore/release="/home/runner/debug.keystore"|' export_presets.cfg
-          sed -i 's|keystore/release_user=""|keystore/release_user="androiddebugkey"|' export_presets.cfg
-          sed -i 's|keystore/release_pass=""|keystore/release_pass="android"|' export_presets.cfg
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH=/home/runner/debug.keystore \
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER=androiddebugkey \
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=android \
           /home/runner/godot-bin/godot --headless --path . --export-release "Android" build/MIDNIGHT_VISITOR-release.apk
 
       - name: Upload APK artifacts
