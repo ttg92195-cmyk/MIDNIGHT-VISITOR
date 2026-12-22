@@ -1,0 +1,570 @@
+[gd_scene load_steps=15 format=3 uid="uid://b0hwn32tf1x8d"]
+
+[ext_resource type="PackedScene" uid="uid://8a38my28t4v7" path="res://scenes/entitys/player.tscn" id="1_e132g"]
+[ext_resource type="PackedScene" uid="uid://cwox368hgjlss" path="res://scenes/interactable_objects/hideable_objects/hideable_object.tscn" id="3_5fgx8"]
+[ext_resource type="Material" uid="uid://cn0ewteyqd5ug" path="res://assets/materials/main_map1_v1.1.tres" id="3_wvgcv"]
+[ext_resource type="PackedScene" uid="uid://6ehkoo184pve" path="res://scenes/object_assets/wardrobe.tscn" id="4_fam4t"]
+[ext_resource type="Texture2D" uid="uid://wmdxmwxaatxh" path="res://assets/images/Lantai 2 rumah.jpg" id="4_hdq63"]
+[ext_resource type="PackedScene" uid="uid://jc5brxiy3gq7" path="res://scenes/entitys/enemy.tscn" id="4_wxhnw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_k2e0g"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_7iucf"]
+sky_material = SubResource("ProceduralSkyMaterial_k2e0g")
+
+[sub_resource type="Environment" id="Environment_pcnys"]
+background_mode = 2
+sky = SubResource("Sky_7iucf")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_vib1c"]
+vertices = PackedVector3Array(13.9589, 0.24089384, -13.957626, 14.4589, 0.24089384, -13.957626, 14.9589, 0.24089384, -14.457626, 17.9589, 0.24089384, -17.957626, 13.4589, 0.24089384, -14.457626, 16.2089, 0.24089384, -14.457626, 16.7089, 0.24089384, -13.957626, -18.0411, 0.24089384, 1.7923737, -17.2911, 0.24089384, 1.7923737, -17.2911, 0.24089384, -13.957626, -18.0411, 0.24089384, -17.957626, -16.7911, 0.24089384, -14.457626, 16.7089, 0.24089384, 2.7923737, 17.9589, 0.24089384, 3.0423737, 13.4589, 0.24089384, -12.457626, 14.7089, 0.24089384, -12.207626, 3.2089005, 0.24089384, -2.7076263, 7.7089005, 0.24089384, -3.7076263, 5.7089005, 0.24089384, -3.7076263, 8.9589, 0.24089384, -5.9576263, 7.9589005, 0.24089384, -5.4576263, 8.2089, 0.24089384, -4.2076263, 8.7089, 0.24089384, -5.2076263, 4.7089005, 0.24089384, -4.4576263, 3.2089005, 0.24089384, -3.9576263, 5.2089005, 0.24089384, -4.2076263, 14.7089, 0.24089384, -2.7076263, 14.7089, 0.24089384, -3.7076263, 9.2089, 0.24089384, -3.7076263, 14.7089, 0.24089384, -10.457626, 6.9589005, 0.24089384, -10.457626, 8.9589, 0.24089384, -9.707626, 9.2089, 0.24089384, -5.7076263, 14.7089, 0.24089384, -5.7076263, 4.7089005, 0.24089384, -12.457626, 5.2089005, 0.24089384, -11.707626, 5.7089005, 0.24089384, -12.207626, -15.7911, 3.8408937, -12.957626, -15.7911, 3.8408937, -5.7076263, -7.2910995, 3.8408937, -5.7076263, -7.2910995, 3.8408937, -12.957626, -6.2910995, 7.8408937, -6.7076263, 3.2089005, 7.8408937, -6.7076263, 3.2089005, 7.8408937, -12.957626, -6.2910995, 7.8408937, -12.957626, 4.7089005, 3.8408937, -12.957626, 4.7089005, 3.8408937, -5.7076263, 15.2089, 3.8408937, -5.7076263, 15.2089, 3.8408937, -12.957626, -7.2910995, 0.24089384, -11.207626, -6.2910995, 0.24089384, -11.707626, -6.2910995, 0.24089384, -12.457626, -15.2911, 0.24089384, -12.457626, -15.2911, 0.24089384, -5.4576263, -13.2911, 0.24089384, -5.4576263, -7.2910995, 0.24089384, -5.7076263, -5.5410995, 0.24089384, -11.207626, -1.2910995, 0.34089375, -11.957626, -1.2910995, 0.34089375, -12.457626, -6.0410995, 0.24089384, -3.7076263, -7.5410995, 0.24089384, -3.7076263, -7.2910995, 0.24089384, -2.7076263, -5.0410995, 0.24089384, -2.7076263, -1.2910995, 0.24089384, -10.457626, -5.5410995, 0.24089384, -4.2076263, 2.7089005, 0.24089384, -2.2076263, 2.7089005, 0.24089384, -4.4576263, 0.95890045, 0.24089384, -0.70762634, -4.5410995, 0.24089384, -2.2076263, -4.5410995, 0.24089384, -0.95762634, 2.7089005, 0.24089384, -0.95762634, 2.7089005, 0.24089384, -9.957626, -15.0411, 3.8408937, 4.5423737, -14.5411, 3.8408937, 4.5423737, -14.0411, 3.8408937, 3.7923737, -14.0411, 3.8408937, -2.2076263, -15.2911, 3.8408937, -3.7076263, -3.0410995, 3.8408937, -2.7076263, -2.5410995, 3.8408937, -1.7076263, -2.0410995, 3.8408937, -1.7076263, -1.5410995, 3.8408937, -2.7076263, 2.2089005, 3.8408937, -2.2076263, 3.7089005, 3.8408937, -3.2076263, 3.7089005, 3.8408937, -3.7076263, 2.7089005, 3.8408937, -4.2076263, 1.2089005, 3.8408937, -2.7076263, 1.7089005, 3.8408937, -2.2076263, 1.9589005, 3.8408937, -4.4576263, -5.5410995, 3.8408937, -4.4576263, -6.0410995, 3.8408937, -3.7076263, 1.9589005, 2.140894, -11.957626, 2.7089005, 2.140894, -12.457626, 1.3755665, 1.9408937, -12.457626, -13.5411, 3.8408937, -2.7076263, 2.4589005, 2.140894, -11.457626, 1.7089005, 3.8408937, -1.2076263, 1.2089005, 3.8408937, -0.95762634, 1.2089005, 3.8408937, 3.0423737, 2.4589005, 3.8408937, 3.0423737, 2.7089005, 3.8408937, -0.95762634, 2.2089005, 3.8408937, -1.2076263, 2.4589005, 3.8408937, -4.9576263, 2.7089005, 3.3408937, -6.9576263, 2.7089005, 2.140894, -11.082626, -5.0410995, 7.8408937, 4.5423737, -5.0410995, 7.8408937, 8.792374, -0.29109955, 7.8408937, 8.792374, -0.29109955, 7.8408937, 4.0423737, 3.2089005, 7.8408937, -4.7076263, -6.2910995, 7.8408937, -4.7076263, -5.5410995, 7.8408937, 4.0423737, 0.20890045, 7.8408937, 3.5423737, 4.9589005, 7.8408937, 3.5423737, 3.7089005, 7.8408937, -4.2076263, 5.2089005, 7.8408937, -4.2076263, -8.0411, 7.8408937, 4.0423737, -6.7910995, 7.8408937, -4.2076263, -8.2911, 7.8408937, -4.2076263, -13.5411, 0.24089384, -4.2076263, -13.0411, 0.24089384, -3.7076263, -15.2911, 0.24089384, 1.7923737, -13.5411, 0.24089384, -1.2076263, -13.0411, 0.24089384, -2.7076263, -10.5411, 0.24089384, 1.7923737, -10.5411, 0.24089384, 4.7923737, -6.5410995, 0.24089384, 4.7923737, -6.5410995, 0.24089384, -0.70762634, -11.0411, 0.24089384, 1.2923737, -13.0411, 0.24089384, -0.70762634, -15.7911, 7.8408937, -4.2076263, -15.7911, 7.8408937, 4.0423737, 15.2089, 7.8408937, 3.5423737, 15.2089, 7.8408937, -4.2076263, 5.7089005, 3.8408937, -1.2076263, 4.7089005, 3.8408937, -0.70762634, 4.7089005, 3.8408937, 0.79237366, 6.7089005, 3.8408937, 0.79237366, 9.2089, 3.8408937, 0.29237366, 10.4589, 3.8408937, 0.79237366, 9.9589, 3.8408937, -0.20762634, 9.2089, 3.8408937, -0.20762634, 7.2089005, 3.8408937, 1.2923737, 7.2089005, 3.8408937, 3.0423737, 8.7089, 3.8408937, 3.0423737, 8.7089, 3.8408937, 0.79237366, 10.4589, 3.8408937, 3.0423737, 14.7089, 3.8408937, 3.0423737, 14.7089, 3.8408937, -0.70762634, 6.7089005, 3.8408937, -2.7076263, 5.7089005, 3.8408937, -2.2076263, 6.2089005, 3.8408937, -2.2076263, 6.7089005, 3.8408937, -0.70762634, 8.9589, 3.8408937, -0.70762634, 14.7089, 3.8408937, -2.7076263, 14.7089, 3.8408937, -3.7076263, 10.2089, 3.8408937, -0.70762634, -4.5410995, 3.8408937, 0.79237366, -5.0410995, 3.8408937, 1.0423737, -4.5410995, 3.8408937, 1.5423737, -5.5410995, 3.8408937, 6.7923737, -5.5410995, 3.8408937, 7.2923737, -4.5410995, 3.8408937, 7.7923737, -4.5410995, 3.8408937, 6.2923737, -1.5410995, 3.8408937, -0.70762634, -3.0410995, 3.8408937, -0.70762634, -0.79109955, 3.8408937, -0.70762634, -2.5410995, 3.8408937, 4.5423737, -0.79109955, 3.8408937, 4.5423737, -3.0410995, 3.8408937, 5.0423737, -4.5410995, 3.8408937, 8.542374, -3.0410995, 3.8408937, 8.542374, -4.5410995, 3.8408937, -0.70762634, 2.7089005, 0.24089384, 1.2923737, 3.7089005, 0.24089384, 0.79237366, 3.7089005, 0.24089384, 0.29237366, 2.7089005, 0.24089384, -0.20762634, 1.2089005, 0.24089384, 6.0423737, 2.7089005, 0.24089384, 8.292374, 0.70890045, 0.24089384, 7.0423737, 1.2089005, 0.24089384, 8.292374, -0.29109955, 0.24089384, 6.5423737, -0.29109955, 0.24089384, 7.0423737, -0.79109955, 0.24089384, 5.5423737, -4.5410995, 0.24089384, 5.5423737, -4.7910995, 0.24089384, 8.292374, -0.79109955, 0.24089384, 8.292374, -6.5410995, 3.8408937, 1.5423737, -6.0410995, 3.8408937, 1.2923737, -6.5410995, 3.8408937, 0.79237366, -12.0411, 3.8408937, -0.70762634, -12.0411, 3.8408937, 3.5423737, -6.5410995, 3.8408937, -0.70762634, -6.5410995, 3.8408937, 3.5423737, 4.2089005, 0.24089384, 0.29237366, 4.7089005, 0.24089384, 1.2923737, 12.7089, 0.24089384, 3.2923737, 5.2089005, 0.24089384, 3.5423737, 5.2089005, 0.24089384, 4.5423737, 16.7089, 0.24089384, 4.5423737, 17.9589, 0.24089384, 18.042374, 4.7089005, 0.24089384, -0.70762634, 4.7089005, 0.24089384, 3.2923737, 14.4589, 0.24089384, 5.0423737, 13.9589, 0.24089384, 3.7923737, 4.7089005, 0.24089384, 4.7923737, 4.7089005, 0.24089384, 9.792374, 12.9589, 0.24089384, -0.70762634, 16.2089, 0.24089384, 5.0423737, 4.7089005, 0.24089384, 18.042374, -0.79109955, 0.24089384, 1.5423737, -0.29109955, 0.24089384, 1.2923737, -4.5410995, 0.24089384, 1.0423737, -4.5410995, 0.24089384, 3.5423737, -0.79109955, 0.24089384, 3.5423737, -6.5410995, 3.8408937, 6.2923737, -14.0411, 3.8408937, 5.5423737, -6.5410995, 3.8408937, 7.7923737, -15.7911, 3.8408937, 5.5423737, -6.5410995, 3.8408937, 5.5423737, -15.7911, 3.8408937, 8.792374, -6.5410995, 3.8408937, 8.792374, -12.0411, 0.24089384, 8.292374, -11.5411, 0.24089384, 9.292374, -11.0411, 0.24089384, 9.292374, -10.5411, 0.24089384, 8.292374, -11.0411, 0.24089384, 6.0423737, -15.2911, 0.24089384, 5.7923737, -15.2911, 0.24089384, 8.292374, -6.0410995, 0.24089384, 5.5423737, 3.2089005, 3.8408937, 5.5423737, 2.7089005, 3.8408937, 5.0423737, 1.2089005, 3.8408937, 5.0423737, 1.2089005, 3.8408937, 8.792374, 3.2089005, 3.8408937, 8.792374, -10.5411, 0.24089384, 10.292374, -12.0411, 0.24089384, 10.292374, -18.0411, 0.24089384, 18.042374, -17.2911, 0.24089384, 9.792374, -17.2911, 0.24089384, 5.5423737, -18.0411, 0.24089384, 5.5423737, 4.2089005, 0.24089384, 10.292374, -16.7911, 0.24089384, 10.292374)
+polygons = [PackedInt32Array(0, 4, 1), PackedInt32Array(1, 4, 2), PackedInt32Array(2, 4, 3), PackedInt32Array(3, 6, 5), PackedInt32Array(8, 7, 9), PackedInt32Array(9, 7, 10), PackedInt32Array(3, 5, 2), PackedInt32Array(11, 9, 10), PackedInt32Array(12, 6, 13), PackedInt32Array(13, 6, 3), PackedInt32Array(11, 10, 4), PackedInt32Array(4, 10, 3), PackedInt32Array(0, 1, 14), PackedInt32Array(14, 1, 15), PackedInt32Array(18, 17, 16), PackedInt32Array(19, 22, 20), PackedInt32Array(20, 22, 21), PackedInt32Array(25, 18, 23), PackedInt32Array(23, 18, 24), PackedInt32Array(24, 18, 16), PackedInt32Array(28, 27, 26), PackedInt32Array(29, 31, 30), PackedInt32Array(17, 28, 16), PackedInt32Array(16, 28, 26), PackedInt32Array(19, 31, 32), PackedInt32Array(32, 31, 33), PackedInt32Array(33, 31, 29), PackedInt32Array(36, 35, 34), PackedInt32Array(25, 23, 35), PackedInt32Array(35, 23, 34), PackedInt32Array(22, 19, 32), PackedInt32Array(34, 14, 36), PackedInt32Array(36, 14, 15), PackedInt32Array(21, 22, 28), PackedInt32Array(28, 17, 21), PackedInt32Array(40, 39, 37), PackedInt32Array(37, 39, 38), PackedInt32Array(44, 43, 41), PackedInt32Array(41, 43, 42), PackedInt32Array(48, 47, 45), PackedInt32Array(45, 47, 46), PackedInt32Array(50, 49, 51), PackedInt32Array(51, 49, 52), PackedInt32Array(54, 53, 55), PackedInt32Array(55, 53, 49), PackedInt32Array(49, 53, 52), PackedInt32Array(50, 51, 56), PackedInt32Array(56, 51, 57), PackedInt32Array(57, 51, 58), PackedInt32Array(60, 59, 61), PackedInt32Array(61, 59, 62), PackedInt32Array(56, 57, 63), PackedInt32Array(62, 59, 64), PackedInt32Array(16, 65, 24), PackedInt32Array(24, 65, 66), PackedInt32Array(66, 65, 67), PackedInt32Array(64, 68, 62), PackedInt32Array(67, 69, 68), PackedInt32Array(65, 70, 67), PackedInt32Array(63, 71, 66), PackedInt32Array(68, 64, 67), PackedInt32Array(67, 64, 66), PackedInt32Array(66, 64, 63), PackedInt32Array(63, 64, 56), PackedInt32Array(73, 72, 74), PackedInt32Array(74, 72, 75), PackedInt32Array(75, 72, 76), PackedInt32Array(78, 77, 79), PackedInt32Array(79, 77, 80), PackedInt32Array(86, 85, 81), PackedInt32Array(81, 85, 84), PackedInt32Array(81, 84, 82), PackedInt32Array(82, 84, 83), PackedInt32Array(84, 85, 80), PackedInt32Array(89, 88, 77), PackedInt32Array(77, 88, 80), PackedInt32Array(80, 88, 87), PackedInt32Array(80, 87, 84), PackedInt32Array(91, 90, 92), PackedInt32Array(92, 90, 58), PackedInt32Array(58, 90, 57), PackedInt32Array(76, 89, 93), PackedInt32Array(93, 89, 77), PackedInt32Array(94, 90, 91), PackedInt32Array(100, 99, 95), PackedInt32Array(95, 99, 96), PackedInt32Array(96, 99, 98), PackedInt32Array(96, 98, 97), PackedInt32Array(87, 101, 84), PackedInt32Array(91, 103, 94), PackedInt32Array(94, 103, 102), PackedInt32Array(94, 102, 101), PackedInt32Array(101, 102, 84), PackedInt32Array(76, 93, 75), PackedInt32Array(81, 100, 86), PackedInt32Array(86, 100, 95), PackedInt32Array(105, 104, 106), PackedInt32Array(106, 104, 107), PackedInt32Array(109, 41, 108), PackedInt32Array(108, 41, 42), PackedInt32Array(104, 110, 107), PackedInt32Array(107, 110, 111), PackedInt32Array(113, 112, 108), PackedInt32Array(108, 112, 111), PackedInt32Array(113, 114, 112), PackedInt32Array(110, 115, 111), PackedInt32Array(111, 115, 116), PackedInt32Array(111, 116, 109), PackedInt32Array(111, 109, 108), PackedInt32Array(115, 117, 116), PackedInt32Array(53, 54, 118), PackedInt32Array(119, 122, 118), PackedInt32Array(118, 122, 121), PackedInt32Array(118, 121, 53), PackedInt32Array(53, 121, 120), PackedInt32Array(124, 123, 125), PackedInt32Array(125, 123, 126), PackedInt32Array(119, 60, 122), PackedInt32Array(122, 60, 61), PackedInt32Array(126, 123, 127), PackedInt32Array(120, 128, 127), PackedInt32Array(127, 128, 126), PackedInt32Array(120, 121, 128), PackedInt32Array(129, 117, 130), PackedInt32Array(130, 117, 115), PackedInt32Array(132, 131, 114), PackedInt32Array(114, 131, 112), PackedInt32Array(134, 133, 135), PackedInt32Array(135, 133, 136), PackedInt32Array(140, 139, 137), PackedInt32Array(137, 139, 138), PackedInt32Array(142, 141, 143), PackedInt32Array(143, 141, 144), PackedInt32Array(145, 138, 146), PackedInt32Array(146, 138, 147), PackedInt32Array(144, 141, 136), PackedInt32Array(150, 149, 148), PackedInt32Array(148, 149, 82), PackedInt32Array(148, 82, 83), PackedInt32Array(140, 137, 152), PackedInt32Array(152, 137, 144), PackedInt32Array(152, 144, 136), PackedInt32Array(152, 136, 151), PackedInt32Array(149, 150, 133), PackedInt32Array(133, 150, 151), PackedInt32Array(133, 151, 136), PackedInt32Array(153, 148, 154), PackedInt32Array(154, 148, 83), PackedInt32Array(139, 155, 138), PackedInt32Array(138, 155, 147), PackedInt32Array(158, 157, 156), PackedInt32Array(159, 162, 160), PackedInt32Array(160, 162, 161), PackedInt32Array(79, 163, 78), PackedInt32Array(78, 163, 164), PackedInt32Array(163, 165, 158), PackedInt32Array(158, 165, 166), PackedInt32Array(166, 165, 167), PackedInt32Array(168, 162, 166), PackedInt32Array(166, 162, 158), PackedInt32Array(170, 169, 161), PackedInt32Array(156, 171, 164), PackedInt32Array(156, 164, 158), PackedInt32Array(158, 164, 163), PackedInt32Array(161, 162, 170), PackedInt32Array(170, 162, 168), PackedInt32Array(173, 172, 174), PackedInt32Array(174, 172, 175), PackedInt32Array(175, 172, 67), PackedInt32Array(67, 172, 176), PackedInt32Array(176, 172, 177), PackedInt32Array(67, 70, 175), PackedInt32Array(178, 176, 179), PackedInt32Array(179, 176, 177), PackedInt32Array(181, 180, 178), PackedInt32Array(178, 180, 176), PackedInt32Array(180, 181, 182), PackedInt32Array(182, 181, 185), PackedInt32Array(182, 185, 183), PackedInt32Array(183, 185, 184), PackedInt32Array(187, 186, 188), PackedInt32Array(188, 186, 189), PackedInt32Array(189, 186, 190), PackedInt32Array(189, 191, 188), PackedInt32Array(186, 192, 190), PackedInt32Array(174, 193, 173), PackedInt32Array(173, 193, 194), PackedInt32Array(197, 196, 195), PackedInt32Array(12, 13, 198), PackedInt32Array(198, 13, 199), PackedInt32Array(194, 193, 200), PackedInt32Array(196, 201, 194), PackedInt32Array(203, 202, 195), PackedInt32Array(195, 202, 197), PackedInt32Array(197, 202, 204), PackedInt32Array(204, 202, 205), PackedInt32Array(194, 200, 196), PackedInt32Array(196, 200, 195), PackedInt32Array(195, 200, 206), PackedInt32Array(202, 207, 205), PackedInt32Array(205, 207, 208), PackedInt32Array(208, 207, 199), PackedInt32Array(207, 198, 199), PackedInt32Array(211, 210, 209), PackedInt32Array(213, 212, 209), PackedInt32Array(209, 212, 211), PackedInt32Array(160, 216, 159), PackedInt32Array(159, 216, 214), PackedInt32Array(214, 216, 215), PackedInt32Array(73, 215, 72), PackedInt32Array(72, 215, 217), PackedInt32Array(215, 218, 214), PackedInt32Array(217, 215, 219), PackedInt32Array(219, 215, 216), PackedInt32Array(219, 216, 220), PackedInt32Array(222, 221, 223), PackedInt32Array(223, 221, 224), PackedInt32Array(224, 221, 225), PackedInt32Array(227, 226, 221), PackedInt32Array(221, 226, 225), PackedInt32Array(228, 183, 184), PackedInt32Array(225, 124, 224), PackedInt32Array(224, 124, 125), PackedInt32Array(224, 125, 228), PackedInt32Array(224, 228, 184), PackedInt32Array(230, 229, 231), PackedInt32Array(231, 229, 233), PackedInt32Array(231, 233, 232), PackedInt32Array(223, 234, 222), PackedInt32Array(222, 234, 235), PackedInt32Array(236, 235, 234), PackedInt32Array(238, 237, 239), PackedInt32Array(239, 237, 236), PackedInt32Array(240, 205, 208), PackedInt32Array(240, 208, 234), PackedInt32Array(234, 208, 236), PackedInt32Array(241, 236, 237), PackedInt32Array(236, 241, 235)]
+cell_height = 0.1
+agent_radius = 0.7
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_hdq63"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hdq63"]
+material = ExtResource("3_wvgcv")
+size = Vector2(50, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5fgx8"]
+albedo_texture = ExtResource("4_hdq63")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wxhnw"]
+material = SubResource("StandardMaterial3D_5fgx8")
+size = Vector2(50, 50)
+
+[node name="Main" type="Node"]
+
+[node name="Shader" type="Node" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Shader"]
+environment = SubResource("Environment_pcnys")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Shader"]
+transform = Transform3D(-0.8660253, -0.41933548, 0.27231967, 0, 0.5446391, 0.83867055, -0.50000024, 0.7263099, -0.47167122, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Entity" type="Node" parent="."]
+
+[node name="Player" parent="Entity" node_paths=PackedStringArray("interactText") instance=ExtResource("1_e132g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6293387, 3.7763424, 5.047934)
+can_freefly = true
+interactText = NodePath("../../CanvasLayer/BoxContainer/InteractText")
+
+[node name="enemy" parent="Entity" node_paths=PackedStringArray("player") instance=ExtResource("4_wxhnw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.3362, 0.158801, 10.6159)
+player = NodePath("../Player")
+
+[node name="CollisionShape3D2" parent="Entity/enemy/Area3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8146973e-06, -0.9527302, 6.534236)
+
+[node name="Skeleton3D" parent="Entity/enemy/Bobby/Root" index="0"]
+bones/1/position = Vector3(4.37114e-10, 0.038334165, 0.000134182)
+bones/2/rotation = Quaternion(-0.015727976, -0.011460886, 0.37463725, 0.92696726)
+bones/3/rotation = Quaternion(0.29034305, 0.6464137, -0.30250925, 0.6374469)
+bones/5/rotation = Quaternion(0.04519394, 0.998393, 0.0229895, -0.025307098)
+bones/6/rotation = Quaternion(0.121232435, -0.70109296, 0.12636635, 0.6912329)
+bones/13/rotation = Quaternion(0.0234358, 0.11317585, -0.9832423, 0.14098501)
+bones/14/rotation = Quaternion(0.121802166, 0.034480058, -0.19282852, 0.9730327)
+bones/16/position = Vector3(0.0094209425, -0.014400889, -0.00414489)
+bones/16/rotation = Quaternion(-0.097825974, -0.023617482, -0.5238228, 0.8458618)
+bones/19/rotation = Quaternion(0.0777172, -0.022815572, 0.9877548, 0.1333412)
+bones/20/rotation = Quaternion(0.14660609, -0.03262813, 0.1763848, 0.9727952)
+bones/22/position = Vector3(-0.00901819, -0.014477666, 0.00043436966)
+bones/22/rotation = Quaternion(0.0547834, -0.3929087, 0.5087628, 0.7640563)
+bones/25/position = Vector3(0.00488048, 0.006358565, 0.007870755)
+bones/25/rotation = Quaternion(-0.4964999, -0.5024987, 0.4937903, 0.5071038)
+bones/27/rotation = Quaternion(-0.0025276744, 2.0192596e-08, 0.27369267, 0.9618139)
+bones/31/position = Vector3(-0.00488048, 0.00446409, -0.010093577)
+bones/31/rotation = Quaternion(-0.4534612, 0.5416896, -0.45001644, 0.546288)
+bones/33/rotation = Quaternion(-0.0027664586, -2.125308e-08, -0.29954705, 0.9540776)
+
+[node name="Skeleton3D" parent="Entity/enemy/Valeria/Armature" index="0"]
+bones/1/position = Vector3(0.031159522, 3.835267, 0.10680358)
+bones/2/rotation = Quaternion(-0.10091795, -0.13196056, -0.023627946, 0.98582137)
+bones/3/rotation = Quaternion(0.036953744, 0.03812543, -0.0022509333, 0.9985869)
+bones/4/rotation = Quaternion(-0.087735094, 0.15159564, 0.04456385, 0.9835322)
+bones/5/rotation = Quaternion(0.0028251589, -0.03815142, 0.00017207603, 0.99926794)
+bones/10/rotation = Quaternion(0.05399899, 0.09870744, -0.9809184, 0.15855588)
+bones/11/rotation = Quaternion(0.09655516, 0.053062163, -0.13951059, 0.9840723)
+bones/12/rotation = Quaternion(0.048520617, -0.11417773, 0.9770585, 0.17310698)
+bones/13/rotation = Quaternion(0.11685404, -0.05358048, 0.1707203, 0.9768976)
+bones/14/position = Vector3(1.077896, -1.1212126, -0.30725473)
+bones/16/position = Vector3(-1.0585799, -1.1049544, -0.33321747)
+
+[node name="Static_Objects" type="Node" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Static_Objects"]
+transform = Transform3D(-0.8660253, -0.41933545, 0.27231967, 0, 0.5446391, 0.83867055, -0.50000024, 0.7263099, -0.47167122, 0, 11.672119, 0)
+light_bake_mode = 1
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Static_Objects"]
+navigation_mesh = SubResource("NavigationMesh_vib1c")
+
+[node name="Home3D" type="Node3D" parent="Static_Objects/NavigationRegion3D"]
+transform = Transform3D(0.75, 0, 0, 0, 1, 0, 0, 0, 0.75, 0, 0, 0)
+
+[node name="Lantai 1" type="Node3D" parent="Static_Objects/NavigationRegion3D/Home3D"]
+
+[node name="Floor" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1"]
+use_collision = true
+size = Vector3(50.1096, 0.14856, 49.887)
+
+[node name="CSG" type="CSGCombiner3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1"]
+use_collision = true
+
+[node name="Wall" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.43463, 1.5, 12.3333)
+size = Vector3(26.8942, 4, 0.175293)
+
+[node name="Wall4" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.7772, 1.5, 5.42352)
+size = Vector3(16.0275, 4, 0.175293)
+
+[node name="Wall5" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.7772, 1.5, -2.21807)
+size = Vector3(16.0275, 4, 0.175293)
+
+[node name="Wall6" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9243, 1.5, -2.21807)
+size = Vector3(9.11713, 4, 0.175293)
+
+[node name="Wall7" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.62236, 1.5, 5.98302)
+size = Vector3(7.57504, 4, 0.175293)
+
+[node name="Wall8" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.48774, 1.5, 0.0537095)
+size = Vector3(7.84428, 4, 0.175293)
+
+[node name="Wall9" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1853, 1.5, -2.21807)
+size = Vector3(9.63914, 4, 0.175293)
+
+[node name="Wall10" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.7445, 1.5, -6.35565)
+size = Vector3(8.52069, 4, 0.175293)
+
+[node name="Wall11" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5606, 1.5, -6.35565)
+size = Vector3(12.5733, 4, 0.175293)
+
+[node name="Wall12" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5606, 1.5, -15.094)
+size = Vector3(12.5733, 4, 0.175293)
+
+[node name="Wall13" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.480429, 1.5, -17.9147)
+size = Vector3(42.5427, 4, 0.175293)
+
+[node name="Wall15" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -21.7499, 1.5, -2.67672)
+size = Vector3(30.6145, 4, 0.175293)
+
+[node name="Wall16" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 20.869, 1.5, -6.21657)
+size = Vector3(23.5348, 4, 0.175293)
+
+[node name="Wall17" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 4.88114, 1.5, -2.82033)
+size = Vector3(30.3273, 4, 0.175293)
+
+[node name="Wall18" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -7.36972, 1.5, 1.97237)
+size = Vector3(8.18332, 4, 0.175293)
+
+[node name="Wall19" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.331543, 1.5, 7.43025)
+size = Vector3(9.73626, 4, 0.175293)
+
+[node name="Wall20" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -8.54648, 1.34213, -10.3254)
+size = Vector3(8.18332, 4, 0.175293)
+
+[node name="Wall21" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 8.16468, 1.34213, -10.7728)
+size = Vector3(8.65472, 4, 0.175293)
+
+[node name="Door2" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1377, 1.32562, 12.4186)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door3" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1821, 1.32562, -6.46357)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door6" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8274, 1.32562, 5.22692)
+operation = 2
+size = Vector3(14.0871, 3.65125, 0.891357)
+
+[node name="Door5" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.89386, 1.32562, -4.47453)
+operation = 2
+size = Vector3(3.85138, 3.65125, 0.891357)
+
+[node name="Door7" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.89386, 1.32562, 0.615702)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door8" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.388389, 1.32562, 9.0105)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door4" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8883, 1.32562, -18.0999)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Stair" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.48803, 1.73254, -16.5026)
+size = Vector3(2.30776, 0.427734, 2.91736)
+
+[node name="Stair2" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0, 0, 1, 0.381545, 0.815665, -16.4358)
+size = Vector3(4.54227, 0.427734, 2.76184)
+
+[node name="Stair3" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 1/CSG"]
+transform = Transform3D(-3.99082e-08, 1.78334e-08, -1, 0.199625, 0.979873, 9.50779e-09, 0.979873, -0.199625, -4.26648e-08, 3.64608, 2.48137, -11.3047)
+size = Vector3(9.43419, 0.427734, 2.62048)
+
+[node name="Lantai 2" type="Node3D" parent="Static_Objects/NavigationRegion3D/Home3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.12246, 0)
+
+[node name="CSG" type="CSGCombiner3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2"]
+use_collision = true
+
+[node name="Wall" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.62137, 1.5, 12.5353)
+size = Vector3(7.89524, 4, 0.175293)
+
+[node name="Wall4" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5909, 1.5, 5.42352)
+size = Vector3(20.3999, 4, 0.175293)
+
+[node name="Wall5" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.61314, 1.5, -2.21807)
+size = Vector3(38.3555, 4, 0.175293)
+
+[node name="Wall7" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.652, 1.5, 5.98302)
+size = Vector3(14.5559, 4, 0.175293)
+
+[node name="Wall10" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1514, 1.5, -6.35565)
+size = Vector3(13.3345, 4, 0.175293)
+
+[node name="Wall11" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8294, 1.5, -6.35565)
+size = Vector3(16.0357, 4, 0.175293)
+
+[node name="Wall12" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12.8294, 1.5, 1.5578)
+size = Vector3(7.5735, 4, 0.175293)
+
+[node name="Wall13" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92005, 1.5, -17.9147)
+size = Vector3(14.0306, 4, 0.175293)
+
+[node name="Wall15" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -21.7499, 1.5, -0.229447)
+size = Vector3(12.5241, 4, 0.175293)
+
+[node name="Wall21" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -17.3082, 1.5, 1.89032)
+size = Vector3(7.98202, 4, 0.175293)
+
+[node name="Wall16" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 20.869, 1.5, -0.484512)
+size = Vector3(11.8493, 4, 0.175293)
+
+[node name="Wall17" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 4.88114, 1.5, -6.31749)
+size = Vector3(23.333, 4, 0.175293)
+
+[node name="Wall18" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -7.36972, 1.5, 5.18969)
+size = Vector3(14.618, 4, 0.175293)
+
+[node name="Wall19" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.331543, 1.5, 5.20361)
+size = Vector3(14.701, 4, 0.175293)
+
+[node name="Wall20" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -8.54648, 1.34213, -12.0488)
+size = Vector3(11.6302, 4, 0.175293)
+
+[node name="Door5" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.89386, 1.32562, -4.47453)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door7" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.66332, 1.32562, -2.3843)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door10" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.82105, 1.32562, -2.3843)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door13" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12.6812, 1.32562, 0.0204407)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door9" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.11997, 1.32562, -2.3843)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door11" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.6154, 1.32562, 6.13745)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door8" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7.6574, 1.32562, 9.34042)
+operation = 2
+size = Vector3(3, 3.651, 0.891)
+
+[node name="Door12" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7.6574, 1.32562, 1.68748)
+operation = 2
+size = Vector3(2.05196, 3.65125, 0.891357)
+
+[node name="CSG 2" type="CSGCombiner3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.554937, 0)
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.426178, 0, -2.71044)
+size = Vector3(42.6697, 0.14856, 30.6449)
+
+[node name="FloorHole" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG 2"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 13.2325, 0.0232315, 9.77474)
+operation = 2
+size = Vector3(8.43642, 0.488144, 16.2979)
+
+[node name="FloorHole2" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG 2"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.84447, 0.162025, -12.1975)
+operation = 2
+size = Vector3(10.9373, 0.488144, 13.0932)
+
+[node name="CSG 3" type="CSGCombiner3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.49598, 0)
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.426178, 0, -2.71044)
+size = Vector3(42.6697, 0.14856, 30.6449)
+
+[node name="FloorHole" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG 3"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.942, 0.0232315, 9.77474)
+operation = 2
+size = Vector3(8.43642, 0.488144, 20.8789)
+
+[node name="FloorHole2" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG 3"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 13.1695, 0.162025, -12.3182)
+operation = 2
+size = Vector3(11.7959, 0.488144, 16.1734)
+
+[node name="FloorHole3" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG 3"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -15.8317, 0.162025, -12.3182)
+operation = 2
+size = Vector3(11.7959, 0.488144, 13.5159)
+
+[node name="FloorHole4" type="CSGBox3D" parent="Static_Objects/NavigationRegion3D/Home3D/Lantai 2/CSG 3"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -15.155, 0.162025, 9.75516)
+operation = 2
+size = Vector3(7.40333, 0.488144, 14.8693)
+
+[node name="World Plane" type="StaticBody3D" parent="Static_Objects/NavigationRegion3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static_Objects/NavigationRegion3D/World Plane"]
+shape = SubResource("WorldBoundaryShape3D_hdq63")
+
+[node name="Interactable_Objects" type="Node3D" parent="Static_Objects/NavigationRegion3D"]
+
+[node name="Hideable_Object" parent="Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("3_5fgx8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.642804, 0.6006377, 15.508656)
+
+[node name="lemari_lowpoly_" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object" instance=ExtResource("4_fam4t")]
+transform = Transform3D(-1.9670125e-08, 0, 0.45, 0, 0.45, 0, -0.45, 0, -1.9670125e-08, 0, 0.86393285, 0)
+
+[node name="Hideable_Object3" parent="Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("3_5fgx8")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -12.3979, 0.600638, 3.70669)
+
+[node name="CollisionShape3D" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object3" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1649, 0)
+
+[node name="MeshInstance3D" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object3/CollisionShape3D" index="0"]
+visible = false
+
+[node name="Hide_Marker" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object3" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.808205, 0)
+
+[node name="lemari_lowpoly_2" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object3" instance=ExtResource("4_fam4t")]
+transform = Transform3D(-1.74846e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.74846e-08, 1.44317e-07, 0.755376, 3.30158)
+
+[node name="Hideable_Object4" parent="Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("3_5fgx8")]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 11.6609, 0.600638, 1.32324)
+
+[node name="CollisionShape3D" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object4" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38419e-07, 1.1649, 3.01463)
+
+[node name="MeshInstance3D" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object4/CollisionShape3D" index="0"]
+visible = false
+
+[node name="Hide_Marker" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object4" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.808205, 3.346)
+
+[node name="lemari_lowpoly_" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object4" instance=ExtResource("4_fam4t")]
+transform = Transform3D(-1.74846e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.74846e-08, 1.44317e-07, 0.755376, 3.30158)
+
+[node name="Hideable_Object5" parent="Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("3_5fgx8")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.0216, 0.600638, -7.83761)
+
+[node name="CollisionShape3D" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object5" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1649, 2.92833)
+
+[node name="MeshInstance3D" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object5/CollisionShape3D" index="0"]
+visible = false
+
+[node name="Hide_Marker" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object5" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.808205, 0)
+
+[node name="lemari_lowpoly_" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object5" instance=ExtResource("4_fam4t")]
+transform = Transform3D(-1.74846e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.74846e-08, 1.44317e-07, 0.755376, 3.30158)
+
+[node name="Hideable_Object6" parent="Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("3_5fgx8")]
+transform = Transform3D(1, 0, 7.10543e-15, 0, 1, 0, -7.10543e-15, 0, 1, 4.90225, 4.23091, 0.137148)
+
+[node name="CollisionShape3D" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object6" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0379028, 1.1649, 2.63818)
+
+[node name="MeshInstance3D" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object6/CollisionShape3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.804699)
+visible = false
+
+[node name="Hide_Marker" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object6" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.808205, 3.47515)
+
+[node name="lemari_lowpoly_" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object6" instance=ExtResource("4_fam4t")]
+transform = Transform3D(-1.74846e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.74846e-08, 1.44317e-07, 0.755376, 3.30158)
+
+[node name="Hideable_Object2" parent="Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("3_5fgx8")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -1.21977, 4.38571, 6.92453)
+
+[node name="Hide_Marker" parent="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object2" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.380812, -1.77824, 0.183705)
+
+[node name="Reference_Image" type="Node" parent="."]
+
+[node name="IMG_Lantai 1" type="MeshInstance3D" parent="Reference_Image"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.057415, 0)
+visible = false
+mesh = SubResource("PlaneMesh_hdq63")
+skeleton = NodePath("../../Static_Objects/NavigationRegion3D")
+
+[node name="IMG_Lantai 2" type="MeshInstance3D" parent="Reference_Image"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39891, 4.27069, 0.0475817)
+visible = false
+mesh = SubResource("PlaneMesh_wxhnw")
+skeleton = NodePath("../../Static_Objects/NavigationRegion3D")
+
+[node name="Lantai 3" type="MeshInstance3D" parent="Reference_Image"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.5263, 4.2376, 0)
+visible = false
+mesh = SubResource("PlaneMesh_wxhnw")
+skeleton = NodePath("../../Static_Objects/NavigationRegion3D")
+
+[node name="Lantai 2" type="MeshInstance3D" parent="Reference_Image"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.0371, 0.057415, 0)
+visible = false
+mesh = SubResource("PlaneMesh_hdq63")
+skeleton = NodePath("../../Static_Objects/NavigationRegion3D")
+
+[node name="Enemy_Patrol_Marker" type="Node" parent="."]
+
+[node name="ParkirLuar" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3684, 0, 11.3739)
+
+[node name="Garasi" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3684, 0, 1.35655)
+
+[node name="KMandi1" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.10444, 0.0403693, 2.01524)
+
+[node name="RTamu" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1615, 0, 2.41467)
+
+[node name="Dapur" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6702, 0, -9.33651)
+
+[node name="LR" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65123, 0, -6.98055)
+
+[node name="Kamar1" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.0832, 0, -8.72839)
+
+[node name="DepanTangga" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35839, 3.98573, -4.32033)
+
+[node name="Kamar2" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.90876, 4.69583, 3.1524)
+
+[node name="KMandi2" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.66342, 4.69583, 1.66607)
+
+[node name="Balkon" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0246, 4.69583, 7.16179)
+
+[node name="Cuci" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.79479, 4.69583, 1.74288)
+
+[node name="CCTV" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.53023, 4.70717, 1.74532)
+
+[node name="Gudang" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.7005, 4.69583, 1.74288)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BoxContainer" type="BoxContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -149.5
+offset_top = 210.0
+offset_right = 149.5
+offset_bottom = 255.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InteractText" type="Label" parent="CanvasLayer/BoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Left Click or Press [E] to interect"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[editable path="Entity/enemy"]
+[editable path="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object3"]
+[editable path="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object4"]
+[editable path="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object5"]
+[editable path="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object6"]
+[editable path="Static_Objects/NavigationRegion3D/Interactable_Objects/Hideable_Object2"]

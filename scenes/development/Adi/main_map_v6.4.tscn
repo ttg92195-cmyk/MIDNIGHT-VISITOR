@@ -1,0 +1,1983 @@
+[gd_scene load_steps=57 format=3 uid="uid://34rwprdiwq7n"]
+
+[ext_resource type="Script" uid="uid://c8n7j3ruoqa1l" path="res://scripts/systems/main_map.gd" id="1_sau28"]
+[ext_resource type="Resource" uid="uid://clatxubm27qpd" path="res://assets/dialogue/main.dialogue" id="2_vp43x"]
+[ext_resource type="Texture2D" uid="uid://sdh2o7jct31v" path="res://assets/panorama/qwantani_moon_noon_puresky_1k.hdr" id="3_1q68s"]
+[ext_resource type="PackedScene" uid="uid://8a38my28t4v7" path="res://scenes/entitys/player.tscn" id="4_jx18k"]
+[ext_resource type="PackedScene" uid="uid://d2npgl64yk6cq" path="res://scenes/entitys/e_bobby.tscn" id="5_sn681"]
+[ext_resource type="PackedScene" uid="uid://yry8nniu7iht" path="res://scenes/entitys/e_valeria.tscn" id="6_6xq4a"]
+[ext_resource type="PackedScene" uid="uid://ljdve5xdktd8" path="res://scenes/objects/house.tscn" id="7_cm0rl"]
+[ext_resource type="PackedScene" uid="uid://cvrog77yspmgn" path="res://scenes/interactable_objects/interact_objects/refrigerator.tscn" id="8_0rcly"]
+[ext_resource type="PackedScene" uid="uid://bl01dr3iti3hk" path="res://scenes/interactable_objects/interact_objects/battery.tscn" id="9_hhp8b"]
+[ext_resource type="PackedScene" uid="uid://ccotqn118laxb" path="res://scenes/interactable_objects/interact_objects/generator.tscn" id="10_k8vax"]
+[ext_resource type="PackedScene" uid="uid://br6avifn7skwy" path="res://scenes/interactable_objects/interact_objects/microwave.tscn" id="11_mv6v3"]
+[ext_resource type="PackedScene" uid="uid://ckkcjaxxo6eh2" path="res://scenes/interactable_objects/interact_objects/phone.tscn" id="12_sdlm8"]
+[ext_resource type="PackedScene" uid="uid://c8qah2f026gpn" path="res://scenes/interactable_objects/interact_objects/saklar.tscn" id="14_btbay"]
+[ext_resource type="PackedScene" uid="uid://dy6g0jk0v3tym" path="res://scenes/interactable_objects/hideable_objects/ho_wardrobe.tscn" id="15_cqsrg"]
+[ext_resource type="PackedScene" uid="uid://c30nvnvv7qbj8" path="res://scenes/interactable_objects/hideable_objects/ho_bed.tscn" id="16_o8pf1"]
+[ext_resource type="PackedScene" uid="uid://bccolghmoldwj" path="res://assets/models/objects/lampu.tscn" id="17_3mphu"]
+[ext_resource type="PackedScene" uid="uid://ctol2kehjknxd" path="res://scenes/objects/road.tscn" id="18_fb8rp"]
+[ext_resource type="Texture2D" uid="uid://c2y7t6lpkm06b" path="res://assets/models/Enviroment/Texture/Grass004_1K-JPG_Color.jpg" id="18_iuflm"]
+[ext_resource type="Texture2D" uid="uid://cibaki5di0fs4" path="res://assets/models/Enviroment/Texture/Grass004_1K-JPG_NormalGL.jpg" id="19_eejpt"]
+[ext_resource type="PackedScene" uid="uid://bxqjeloq6pufv" path="res://scenes/game_over.tscn" id="19_s86o4"]
+[ext_resource type="PackedScene" uid="uid://bov4iv61fdb5k" path="res://scenes/game_win.tscn" id="20_ds7pi"]
+[ext_resource type="PackedScene" uid="uid://vm2pin1mue5w" path="res://assets/models/Enviroment/Empty House/house_kosong.tscn" id="20_vyfrw"]
+[ext_resource type="Texture2D" uid="uid://c7vsfa8gu031b" path="res://assets/models/Enviroment/Texture/Grass004_1K-JPG_Roughness.jpg" id="20_yvyrj"]
+[ext_resource type="PackedScene" uid="uid://cua8ecbor534r" path="res://assets/models/Enviroment/Fence/fench.tscn" id="21_c03gh"]
+[ext_resource type="Script" uid="uid://dum4nyjo4ue7r" path="res://scripts/systems/game_settings.gd" id="21_ew3a1"]
+[ext_resource type="PackedScene" uid="uid://daaygr307fi5i" path="res://assets/models/Enviroment/Tree/tree.tscn" id="21_yvyrj"]
+[ext_resource type="PackedScene" uid="uid://ex8r2coc48ot" path="res://scenes/object_assets/car.tscn" id="22_k5gjy"]
+[ext_resource type="FontFile" uid="uid://dbvjkxjann8fn" path="res://assets/fonts/Dead Font Walking.otf" id="22_pqn7s"]
+[ext_resource type="Script" uid="uid://dqnovsnptgwhp" path="res://scripts/systems/game_manager.gd" id="23_jfg5k"]
+[ext_resource type="Script" uid="uid://5g5mgqrec03n" path="res://scripts/pembatas1_area_3d.gd" id="24_5r58d"]
+[ext_resource type="PackedScene" uid="uid://o7jg4g6h76r3" path="res://scenes/object_assets/monitor.tscn" id="25_dkfma"]
+[ext_resource type="PackedScene" uid="uid://bu582ppojtdhb" path="res://assets/models/Enviroment/Trashcan/trashcan.tscn" id="32_hbt77"]
+[ext_resource type="PackedScene" uid="uid://boyprlc0wm7b8" path="res://assets/models/Enviroment/Pinecone Tree/pinecone.tscn" id="33_hbt77"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_p380l"]
+panorama = ExtResource("3_1q68s")
+energy_multiplier = 0.5
+
+[sub_resource type="Sky" id="Sky_7iucf"]
+sky_material = SubResource("PanoramaSkyMaterial_p380l")
+
+[sub_resource type="Environment" id="Environment_pcnys"]
+background_mode = 2
+background_color = Color(0, 0.03529412, 0.12156863, 1)
+sky = SubResource("Sky_7iucf")
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.011764706, 0.05490196, 0.11764706, 1)
+fog_density = 0.5
+fog_sky_affect = 0.1
+fog_depth_begin = 0.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_vib1c"]
+vertices = PackedVector3Array(-74.75, 0.03099072, -6.5, -14.75, 0.03099072, -6.5, -14.5, 0.03099072, -8.75, -12.5, 0.03099072, -74.75, -74.75, 0.03099072, -74.75, -12.25, 0.03099072, -8.75, -2.5, 0.03099072, -8.75, -2.5, 0.03099072, -9.75, -3.5, 0.03099072, -10, -3.5, 0.03099072, -12, -2.5, 0.03099072, -12.25, -2.25, 0.03099072, -13.75, -0.25, 0.03099072, -13.75, -0.25, 0.03099072, -74.75, 8.25, 0.03099072, -13.75, 8.25, 0.03099072, -74.75, 10.25, 0.03099072, -13.75, 10.5, 0.03099072, -12, 74.75, 0.03099072, -12.25, 74.75, 0.03099072, -74.75, -2, 1.3809907, -11.5, -3, 1.0309907, -11.5, -3, 1.0309907, -10.5, -1.75, 1.3809907, -10.25, -1.75, 1.3809907, -8.75, 9.5, 1.3809907, -8.75, -1.75, 1.3809907, -12.75, 9.5, 1.3809907, -12.75, 10.5, 0.03099072, 12.75, 74.75, 0.03099072, 13, -14.5, 7.9809914, 14, 5.25, 11.130991, 15.25, 5.25, 11.130991, -8.25, -14.5, 7.9809914, -8.25, 1.4751205, 10.580991, -6.015129, 5.75, 9.980991, -8.25, 5.75, 10.180991, 15.25, 12, 6.980991, 15.25, 12, 6.980991, -8.25, 7.490471, 9.130991, 13.503494, 7.4749985, 9.030991, -6.0250015, 7.500183, 9.130991, 1.4898071, 10.475243, 7.630991, 2.9947433, 10.510498, 7.630991, 13.4754715, 8.975121, 8.380991, -1.5151291, -4.5, 7.780991, 13.75, 6.5, 7.780991, 13.75, 6, 7.780991, -8, -4.5, 7.780991, -8, -1, 1.3809907, -4.25, -1, 1.3809907, -2.75, -0.25, 1.3809907, -2.75, 0.25, 1.3809907, -5.5, 9.25, 1.3809907, -5.5, 9.25, 1.3809907, -7.5, -2.5, 1.3809907, -7.5, -2.5, 1.3809907, -4.5, -9.5, 1.3809907, -7.25, -9.5, 1.3809907, -6.25, -7.75, 1.3809907, -6.25, -7.75, 1.3809907, -7.5, -8.5, 4.730991, -6.5, -8.75, 4.730991, -7.5, -9.25, 4.730991, -6.5, -7, 4.480991, -5.75, -6.5, 4.480991, -5.5, -6.5, 4.480991, -6.5, -11.75, 4.480991, -1.25, -11.5, 4.480991, -0.75, -11, 4.480991, -0.75, -10, 4.480991, -1.5, -8, 4.480991, -5.25, -7.5, 4.730991, -6.5, -11.75, 4.480991, -5.75, -12.5, 4.480991, -5.5, -12.5, 4.480991, -3.25, -8.625, 4.730991, -5.875, -11.75, 4.480991, -6.75, -10.5, 4.480991, -6.125, -10.5, 4.480991, -6.625, -13.5, 4.480991, -3, -13.5, 4.480991, -1.25, -7.75, 4.480991, -3.25, -6.5, 4.480991, -1.25, -6.5, 4.480991, -2.75, -7.75, 1.3809907, -4, -7.5, 1.3809907, -3.25, -6.5, 1.3809907, -3.25, -6.5, 1.3809907, -4.5, -4.25, 1.3809907, -3.5, -4.25, 1.3809907, -1, -3, 1.3809907, -1.5, -3, 1.3809907, -4.25, -5.25, 1.3809907, -0.75, -5.5, 1.3809907, 0, -5.5, 1.3809907, -4.75, -5.25, 1.3809907, -3.75, -7.25, 1.3809907, -5.5, -9.5, 1.3809907, -5.5, -9.5, 1.3809907, -4, -9.75, 1.3809907, 0, -9.75, 1.3809907, 1.5, -1.5, 1.3809907, 1.5, -1.25, 1.3809907, -1.25, -7, 1.3809907, -7.5, 2.75, 4.480991, -5.5, 2.75, 4.480991, -3.5, 4.25, 4.480991, -3.25, 4.25, 4.480991, -7.5, -5.25, 4.480991, -0.75, -3.25, 4.480991, -0.75, -3, 4.480991, -5.75, -5.25, 4.480991, -7.5, 2.25, 4.480991, -5.75, 0.75, 3.0809908, -2.75, 2, 2.8809907, -2.5, 0.5, 4.480991, -5.75, 0.5833359, 4.4309907, -4.75, 2.0833359, 3.680991, -3.5833359, 2.1666641, 4.4309907, -4.666664, 4.75, 4.480991, -1.5, 4.75, 4.480991, -1, 5.25, 4.480991, -0.75, 8.75, 4.480991, -2.25, 5.25, 4.480991, -1.75, 9.25, 4.480991, -2.5, 9.25, 4.480991, -7.5, 5.25, 4.480991, -7.5, 5.25, 4.480991, 0.25, 9.25, 4.480991, 0.25, -74.75, 0.03099072, 17, -14.75, 0.03099072, 17, -13.5, 5.4309907, -6.5, -13.5, 5.4309907, -6, -12.25, 5.4309907, -6, -12.25, 5.4309907, -6.5, -12, 1.3809907, -1, -10, 1.3809907, -1.25, -11.25, 1.3809907, -2, -10.25, 1.3809907, -5.75, -11.25, 1.3809907, -3, -10, 1.3809907, -3.25, -10.25, 1.3809907, -6.25, -13.5, 1.3809907, -6.25, -13.5, 1.3809907, 3, -12.25, 1.3809907, 3, -11.75, 1.3809907, 1.5, -11.75, 1.3809907, 0, 0.75, 1.3809907, -4.75, 0.75, 1.3809907, -3.25, 2, 1.3809907, -3.25, 2, 1.3809907, -4.75, 6, 1.3809907, 0.75, 9.25, 1.3809907, 0.5, 9.25, 1.3809907, -0.5, 6.25, 1.3809907, -0.75, 5.25, 1.3809907, 0.5, 6.25, 1.3809907, 1.5, 5.5, 1.3809907, 1.25, 2.5, 1.3809907, 1.5, 2.5, 1.3809907, 3.5, 9.25, 1.3809907, 3.5, 6.25, 1.3809907, -3.25, 9.25, 1.3809907, -3.5, 9.25, 1.3809907, -4.5, 4.25, 1.3809907, -4.5, 9.25, 1.3809907, 1.5, 4.25, 1.3809907, -2.5, 3, 1.3809907, -2.25, 3, 1.3809907, 0.5, -2.25, 3.7809908, -4, -2.25, 3.7809908, -1.75, -1.5, 3.7809908, -1.75, -1.5, 3.7809908, -4, -2.25, 1.3809907, -3.75, -2.25, 1.3809907, -2, -1.75, 1.3809907, -2, -1.75, 1.3809907, -3.75, -8, 2.230991, -3, -8, 2.730991, -3.5, -8.5, 2.230991, -2.75, -9, 2.230991, -2, -8, 2.730991, -1.25, -7.75, 2.230991, -2, -6.75, 2.730991, -2.25, -6.75, 2.730991, -2.75, -9.75, 2.230991, -2.75, -9.5, 2.730991, -3.5, -9.5, 2.730991, -1.25, -10.75, 2.730991, -2.75, -10.125, 2.230991, -2, 4.25, 4.480991, -0.75, 4.25, 4.480991, -1.75, 5, 4.480991, 2.25, 4.25, 4.480991, 2, 4.5, 4.480991, 2.5, 5.25, 4.480991, 2.75, -2.25, 4.480991, 0, -2.25, 4.480991, 2, -1.5, 4.480991, 2.25, 2.25, 4.480991, 3.5, 4.25, 4.480991, 3.5, 2.5, 4.480991, 0, 9.25, 4.480991, 3.5, 9.25, 4.480991, 1.5, 5.25, 4.480991, 1.5, -1.5, 4.480991, 4, 2, 4.480991, 4, 5.25, 4.480991, 3.5, 6.75, 2.3809907, -3, 6.75, 2.3809907, -1, 9.25, 2.3809907, -1, 9.25, 2.3809907, -3, 2, 1.3809907, 7.25, 2.5, 1.3809907, 7, 2.5, 1.3809907, 6.5, 2, 1.3809907, 6.25, -1.25, 1.3809907, 11.25, -1.25, 1.3809907, 13.25, 2, 1.3809907, 13.25, -1.25, 1.3809907, 4.25, -2, 1.3809907, 4.5, -2, 1.3809907, 5, -1.25, 1.3809907, 5.25, 1.75, 1.3809907, 4, 2, 1.3809907, 1.25, 0.75, 1.7309906, -1, 0, 1.3809907, -0.75, 1.375, 1.3809907, 0.125, -1.25, 1.3809907, 10.25, -2, 1.3809907, 10.5, -2, 1.3809907, 11, 2, 1.3809907, 0, 2, 1.6809907, -1.25, 0.75, 2.3309908, -1.875, -7.5, 1.3809907, -1.5, -6.5, 1.3809907, -1.25, -6.5, 1.3809907, -1.75, -10.75, 4.480991, -0.25, -11.75, 4.480991, -0.25, -13.5, 4.480991, 2, -3, 4.480991, 0, -5.5, 4.480991, -0.25, -13.5, 4.480991, -0.25, -3, 1.3809907, 6.75, -2.5, 1.3809907, 7.5, -2.75, 1.3809907, 6, -2.5, 1.3809907, 4.25, -4, 1.3809907, 6.75, -4.5, 1.3809907, 7.5, -2.5, 1.3809907, 2.5, -7.75, 1.3809907, 2.5, -7.75, 1.3809907, 7.5, -11.5, 1.3809907, 2.75, -11.5, 1.3809907, 3.25, -10, 1.3809907, 3.25, -10, 1.3809907, 2.75, -12.5, 1.3809907, 12.25, -13.5, 1.3809907, 12.5, -13.5, 1.3809907, 13.25, -8, 1.3809907, 13.25, -12, 1.3809907, 4, -10, 1.3809907, 8, -10, 1.3809907, 4, -13.5, 1.3809907, 10, -12.5, 1.3809907, 10.25, -8, 1.3809907, 8.75, -13.5, 5.380991, 3, -13.5, 5.380991, 5.75, -11.75, 5.380991, 5.75, -11.75, 5.380991, 3, -11.5, 4.480991, 9.5, -11, 4.480991, 9.5, -10.75, 4.480991, 9, -11.25, 4.480991, 6, -11.75, 4.480991, 9, -8, 4.480991, 4, -8.25, 4.480991, 3, -11.25, 4.480991, 3, -6.5, 4.480991, 5, -7, 4.480991, 4.25, -13.5, 4.480991, 6.25, -13.5, 4.480991, 9, -6.5, 4.480991, 9, -7.5, 5.480991, 3.75, -6.5, 5.480991, 4, -6.5, 5.480991, 3, -7.5, 5.480991, 3, -5.75, 5.480991, 3, -5.75, 5.630991, 3.75, -5, 5.630991, 3.75, -5, 5.480991, 3, -0.25, 4.480991, 9, 0, 4.480991, 9.5, 0.5, 4.480991, 9.5, 0.75, 4.480991, 9, -1.75, 4.480991, 7, 2, 4.480991, 6.25, -1.75, 4.480991, 6.5, 2, 4.480991, 7.25, 2.75, 4.480991, 7, 2.75, 4.480991, 6.5, -2.75, 4.480991, 6.25, -4.5, 4.480991, 4.5, -2.75, 4.480991, 7.25, 2, 4.480991, 9, -2.75, 4.480991, 3, -4.25, 4.480991, 3, -1.5, 4.480991, 9, -2.75, 4.480991, 9, 3.25, 4.480991, 7.25, 8, 4.480991, 8, 7.25, 4.480991, 6.25, 3.25, 4.480991, 6.25, 9.25, 4.480991, 13.25, 9.25, 4.480991, 8.75, 3.25, 4.480991, 13.25, 8.25, 4.480991, 5, 9.25, 4.480991, 5, 9.25, 4.480991, 4.5, 3.25, 4.480991, 4.5, 8, 4.480991, 6, 6.75, 0.38099074, 5.75, 7, 0.38099074, 4.75, 6.5, 0.38099074, 4.75, 6.25, 0.38099074, 5.75, 4.75, 0.38099074, 6, 3.5, 1.1309907, 7.5, 3.5, 0.38099074, 8, 4.125, 0.38099074, 6.75, 3.75, 0.38099074, 5.5, 3.75, 0.38099074, 4.75, 3, 0.38099074, 4.75, 3.5, 1.1309907, 6, 4.5, 0.38099074, 13.25, 4.75, 0.38099074, 13.75, 7.5, 0.38099074, 13.75, 3, 0.38099074, 8, 3, 0.38099074, 13.25, 8.25, 0.38099074, 13.25, 8.25, 0.38099074, 6.5, 4.75, 1.5809907, 5.5, 6, 1.5809907, 5.25, 6, 1.5809907, 4.75, 4.25, 1.5809907, 4.75, 8.75, 1.5809907, 5.5, 8, 1.5809907, 4.75, 7.25, 1.5809907, 5, 7.25, 1.5809907, 5.75, 7.75, 1.5809907, 6, 8.5, 1.5809907, 6, 8.5, 0.38099074, 6.25, 9.25, 0.38099074, 6.5, 9.25, 0.38099074, 5.5, 7.75, 5.730991, 6.5, 8.75, 5.780991, 7, 8.5, 5.480991, 6.25, -2.5, 1.3809907, 11.25, -2.5, 1.3809907, 10.25, -2.5, 1.3809907, 13.25, -2.5, 1.3809907, 8.5, -0.25, 4.480991, 10, 0.75, 4.480991, 10, -10.75, 4.480991, 10, -11.75, 4.480991, 10, -13.75, 4.480991, 10, -13.75, 4.480991, 13.5, 2, 4.480991, 13.5, -2, 4.480991, 10.25, 2, 4.480991, 10, 10.25, 0.03099072, 14.5, 8.75, 0.03099072, 14.5, 9, 0.03099072, 74.75, 74.75, 0.03099072, 74.75, -11.75, 1.3809907, 18.5, -11.5, 1.0309907, 19.75, -10.75, 1.0309907, 19.75, -10.5, 1.3809907, 18.5, -2.75, 1.3809907, 18.5, -2.75, 1.3809907, 14.5, -13.75, 1.3809907, 14.5, -13.75, 1.3809907, 18.5, -1.75, 0.03099072, 14.5, -1.75, 0.03099072, 19, -4, 0.03099072, 19.25, -4, 0.03099072, 74.75, -12.25, 0.03099072, 20.5, -12.5, 0.03099072, 19.25, -14.5, 0.03099072, 19.25, -11.25, 0.03099072, 74.75, -11.25, 0.03099072, 20.25, -74.75, 0.03099072, 74.75, -10, 0.03099072, 19.25, -10.25, 0.03099072, 20.5)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 4), PackedInt32Array(2, 4, 3), PackedInt32Array(3, 5, 2), PackedInt32Array(7, 6, 8), PackedInt32Array(8, 6, 5), PackedInt32Array(11, 10, 9), PackedInt32Array(13, 12, 11), PackedInt32Array(9, 8, 5), PackedInt32Array(9, 5, 11), PackedInt32Array(11, 5, 3), PackedInt32Array(11, 3, 13), PackedInt32Array(13, 15, 12), PackedInt32Array(12, 15, 14), PackedInt32Array(16, 14, 15), PackedInt32Array(16, 15, 17), PackedInt32Array(17, 15, 18), PackedInt32Array(18, 15, 19), PackedInt32Array(21, 20, 22), PackedInt32Array(22, 20, 23), PackedInt32Array(25, 24, 23), PackedInt32Array(20, 26, 23), PackedInt32Array(23, 26, 27), PackedInt32Array(23, 27, 25), PackedInt32Array(17, 18, 28), PackedInt32Array(28, 18, 29), PackedInt32Array(32, 34, 33), PackedInt32Array(33, 34, 30), PackedInt32Array(30, 34, 31), PackedInt32Array(31, 34, 32), PackedInt32Array(37, 42, 38), PackedInt32Array(38, 40, 35), PackedInt32Array(35, 41, 36), PackedInt32Array(36, 39, 37), PackedInt32Array(42, 44, 38), PackedInt32Array(37, 43, 42), PackedInt32Array(40, 41, 35), PackedInt32Array(38, 44, 40), PackedInt32Array(41, 39, 36), PackedInt32Array(39, 43, 37), PackedInt32Array(42, 41, 44), PackedInt32Array(43, 39, 42), PackedInt32Array(40, 44, 41), PackedInt32Array(41, 42, 39), PackedInt32Array(48, 47, 45), PackedInt32Array(45, 47, 46), PackedInt32Array(50, 49, 51), PackedInt32Array(51, 49, 52), PackedInt32Array(53, 52, 54), PackedInt32Array(54, 52, 55), PackedInt32Array(49, 56, 52), PackedInt32Array(52, 56, 55), PackedInt32Array(58, 57, 59), PackedInt32Array(59, 57, 60), PackedInt32Array(63, 62, 61), PackedInt32Array(66, 65, 64), PackedInt32Array(68, 67, 69), PackedInt32Array(69, 67, 70), PackedInt32Array(66, 64, 72), PackedInt32Array(72, 64, 71), PackedInt32Array(72, 71, 61), PackedInt32Array(75, 74, 73), PackedInt32Array(63, 61, 76), PackedInt32Array(76, 61, 71), PackedInt32Array(63, 78, 79), PackedInt32Array(79, 78, 77), PackedInt32Array(77, 78, 73), PackedInt32Array(80, 75, 81), PackedInt32Array(81, 75, 67), PackedInt32Array(67, 75, 70), PackedInt32Array(63, 76, 78), PackedInt32Array(78, 76, 71), PackedInt32Array(78, 71, 73), PackedInt32Array(73, 71, 82), PackedInt32Array(73, 82, 75), PackedInt32Array(75, 82, 70), PackedInt32Array(84, 83, 82), PackedInt32Array(82, 83, 70), PackedInt32Array(86, 85, 87), PackedInt32Array(87, 85, 88), PackedInt32Array(90, 89, 91), PackedInt32Array(91, 89, 92), PackedInt32Array(94, 93, 90), PackedInt32Array(96, 95, 89), PackedInt32Array(89, 95, 92), PackedInt32Array(88, 85, 97), PackedInt32Array(97, 85, 99), PackedInt32Array(97, 99, 98), PackedInt32Array(100, 94, 101), PackedInt32Array(101, 94, 102), PackedInt32Array(90, 91, 94), PackedInt32Array(94, 91, 103), PackedInt32Array(94, 103, 102), PackedInt32Array(95, 88, 97), PackedInt32Array(92, 95, 56), PackedInt32Array(56, 95, 97), PackedInt32Array(56, 97, 104), PackedInt32Array(56, 104, 55), PackedInt32Array(106, 105, 107), PackedInt32Array(107, 105, 108), PackedInt32Array(110, 109, 111), PackedInt32Array(111, 109, 112), PackedInt32Array(108, 105, 113), PackedInt32Array(115, 114, 118), PackedInt32Array(118, 114, 119), PackedInt32Array(119, 114, 117), PackedInt32Array(119, 117, 116), PackedInt32Array(119, 116, 113), PackedInt32Array(111, 112, 116), PackedInt32Array(116, 112, 108), PackedInt32Array(108, 113, 116), PackedInt32Array(120, 124, 121), PackedInt32Array(121, 124, 122), PackedInt32Array(122, 124, 123), PackedInt32Array(123, 124, 125), PackedInt32Array(125, 124, 126), PackedInt32Array(126, 124, 127), PackedInt32Array(122, 123, 128), PackedInt32Array(128, 123, 129), PackedInt32Array(0, 1, 130), PackedInt32Array(130, 1, 131), PackedInt32Array(135, 134, 132), PackedInt32Array(132, 134, 133), PackedInt32Array(138, 137, 136), PackedInt32Array(141, 140, 99), PackedInt32Array(99, 140, 98), PackedInt32Array(98, 140, 139), PackedInt32Array(139, 140, 142), PackedInt32Array(142, 140, 143), PackedInt32Array(143, 140, 136), PackedInt32Array(140, 138, 136), PackedInt32Array(147, 146, 136), PackedInt32Array(136, 146, 145), PackedInt32Array(136, 145, 144), PackedInt32Array(136, 144, 143), PackedInt32Array(147, 100, 146), PackedInt32Array(146, 100, 101), PackedInt32Array(151, 150, 148), PackedInt32Array(148, 150, 149), PackedInt32Array(156, 155, 152), PackedInt32Array(152, 155, 154), PackedInt32Array(152, 154, 153), PackedInt32Array(158, 157, 159), PackedInt32Array(159, 157, 160), PackedInt32Array(160, 157, 161), PackedInt32Array(163, 162, 164), PackedInt32Array(164, 162, 165), PackedInt32Array(157, 166, 161), PackedInt32Array(165, 162, 167), PackedInt32Array(167, 162, 155), PackedInt32Array(157, 158, 152), PackedInt32Array(152, 158, 156), PackedInt32Array(168, 167, 169), PackedInt32Array(169, 167, 156), PackedInt32Array(156, 167, 155), PackedInt32Array(173, 172, 170), PackedInt32Array(170, 172, 171), PackedInt32Array(177, 176, 174), PackedInt32Array(174, 176, 175), PackedInt32Array(178, 180, 179), PackedInt32Array(178, 183, 180), PackedInt32Array(180, 183, 181), PackedInt32Array(181, 183, 182), PackedInt32Array(184, 183, 185), PackedInt32Array(185, 183, 178), PackedInt32Array(181, 186, 180), PackedInt32Array(180, 186, 187), PackedInt32Array(189, 186, 190), PackedInt32Array(190, 186, 181), PackedInt32Array(190, 181, 188), PackedInt32Array(121, 191, 120), PackedInt32Array(120, 191, 192), PackedInt32Array(196, 195, 193), PackedInt32Array(193, 195, 194), PackedInt32Array(106, 107, 192), PackedInt32Array(197, 199, 198), PackedInt32Array(195, 201, 200), PackedInt32Array(191, 202, 192), PackedInt32Array(192, 202, 106), PackedInt32Array(193, 205, 196), PackedInt32Array(196, 205, 204), PackedInt32Array(196, 204, 203), PackedInt32Array(202, 191, 194), PackedInt32Array(207, 206, 200), PackedInt32Array(200, 206, 199), PackedInt32Array(195, 200, 194), PackedInt32Array(194, 200, 202), PackedInt32Array(202, 200, 199), PackedInt32Array(202, 199, 197), PackedInt32Array(203, 208, 196), PackedInt32Array(212, 211, 209), PackedInt32Array(209, 211, 210), PackedInt32Array(214, 213, 215), PackedInt32Array(215, 213, 216), PackedInt32Array(219, 218, 217), PackedInt32Array(221, 220, 222), PackedInt32Array(222, 220, 223), PackedInt32Array(223, 220, 224), PackedInt32Array(226, 228, 227), PackedInt32Array(227, 228, 225), PackedInt32Array(227, 225, 102), PackedInt32Array(102, 225, 224), PackedInt32Array(102, 224, 220), PackedInt32Array(230, 229, 231), PackedInt32Array(231, 229, 217), PackedInt32Array(217, 229, 219), PackedInt32Array(219, 229, 213), PackedInt32Array(50, 51, 103), PackedInt32Array(103, 51, 227), PackedInt32Array(103, 227, 102), PackedInt32Array(216, 213, 224), PackedInt32Array(224, 213, 223), PackedInt32Array(223, 213, 229), PackedInt32Array(225, 228, 232), PackedInt32Array(232, 228, 233), PackedInt32Array(233, 228, 226), PackedInt32Array(233, 226, 234), PackedInt32Array(233, 234, 115), PackedInt32Array(115, 234, 114), PackedInt32Array(159, 160, 225), PackedInt32Array(225, 160, 224), PackedInt32Array(237, 236, 235), PackedInt32Array(69, 238, 68), PackedInt32Array(68, 238, 239), PackedInt32Array(238, 240, 239), PackedInt32Array(241, 197, 198), PackedInt32Array(109, 110, 242), PackedInt32Array(242, 110, 241), PackedInt32Array(241, 198, 242), PackedInt32Array(242, 198, 238), PackedInt32Array(238, 198, 240), PackedInt32Array(240, 243, 239), PackedInt32Array(246, 245, 244), PackedInt32Array(221, 222, 247), PackedInt32Array(247, 222, 246), PackedInt32Array(247, 246, 248), PackedInt32Array(246, 244, 248), PackedInt32Array(248, 249, 247), PackedInt32Array(247, 249, 250), PackedInt32Array(250, 249, 252), PackedInt32Array(250, 252, 251), PackedInt32Array(256, 255, 253), PackedInt32Array(253, 255, 254), PackedInt32Array(258, 257, 259), PackedInt32Array(259, 257, 260), PackedInt32Array(144, 145, 261), PackedInt32Array(261, 263, 262), PackedInt32Array(265, 264, 262), PackedInt32Array(262, 264, 261), PackedInt32Array(261, 264, 144), PackedInt32Array(262, 266, 265), PackedInt32Array(265, 266, 257), PackedInt32Array(257, 266, 260), PackedInt32Array(270, 269, 267), PackedInt32Array(267, 269, 268), PackedInt32Array(271, 275, 272), PackedInt32Array(272, 275, 273), PackedInt32Array(273, 275, 274), PackedInt32Array(278, 277, 276), PackedInt32Array(276, 280, 279), PackedInt32Array(282, 281, 275), PackedInt32Array(275, 281, 274), PackedInt32Array(278, 276, 274), PackedInt32Array(274, 276, 279), PackedInt32Array(274, 279, 273), PackedInt32Array(273, 279, 283), PackedInt32Array(287, 286, 284), PackedInt32Array(284, 286, 285), PackedInt32Array(291, 290, 288), PackedInt32Array(288, 290, 289), PackedInt32Array(293, 292, 294), PackedInt32Array(294, 292, 295), PackedInt32Array(296, 298, 292), PackedInt32Array(292, 298, 297), PackedInt32Array(297, 298, 206), PackedInt32Array(297, 206, 207), PackedInt32Array(300, 299, 301), PackedInt32Array(301, 299, 297), PackedInt32Array(302, 304, 303), PackedInt32Array(303, 304, 279), PackedInt32Array(279, 304, 283), PackedInt32Array(299, 305, 295), PackedInt32Array(307, 306, 303), PackedInt32Array(303, 306, 302), PackedInt32Array(296, 304, 298), PackedInt32Array(298, 304, 302), PackedInt32Array(292, 308, 296), PackedInt32Array(295, 292, 299), PackedInt32Array(299, 292, 297), PackedInt32Array(304, 309, 283), PackedInt32Array(301, 313, 300), PackedInt32Array(300, 313, 310), PackedInt32Array(310, 313, 312), PackedInt32Array(310, 312, 311), PackedInt32Array(315, 314, 311), PackedInt32Array(311, 314, 316), PackedInt32Array(311, 316, 310), PackedInt32Array(318, 317, 319), PackedInt32Array(319, 317, 320), PackedInt32Array(321, 312, 317), PackedInt32Array(317, 312, 313), PackedInt32Array(317, 313, 320), PackedInt32Array(325, 324, 322), PackedInt32Array(322, 324, 323), PackedInt32Array(327, 329, 328), PackedInt32Array(328, 329, 326), PackedInt32Array(331, 330, 332), PackedInt32Array(332, 330, 333), PackedInt32Array(334, 336, 335), PackedInt32Array(326, 333, 330), PackedInt32Array(215, 333, 214), PackedInt32Array(214, 333, 327), PackedInt32Array(327, 333, 329), PackedInt32Array(329, 333, 326), PackedInt32Array(337, 328, 338), PackedInt32Array(338, 328, 334), PackedInt32Array(336, 334, 339), PackedInt32Array(339, 334, 328), PackedInt32Array(339, 328, 326), PackedInt32Array(339, 326, 340), PackedInt32Array(325, 322, 326), PackedInt32Array(326, 322, 340), PackedInt32Array(342, 341, 343), PackedInt32Array(343, 341, 344), PackedInt32Array(350, 349, 345), PackedInt32Array(345, 349, 348), PackedInt32Array(345, 348, 346), PackedInt32Array(346, 348, 347), PackedInt32Array(353, 352, 351), PackedInt32Array(356, 355, 354), PackedInt32Array(231, 357, 230), PackedInt32Array(230, 357, 358), PackedInt32Array(358, 357, 266), PackedInt32Array(266, 357, 260), PackedInt32Array(357, 359, 260), PackedInt32Array(266, 360, 358), PackedInt32Array(294, 362, 293), PackedInt32Array(293, 362, 361), PackedInt32Array(272, 363, 271), PackedInt32Array(271, 363, 364), PackedInt32Array(366, 365, 364), PackedInt32Array(364, 363, 366), PackedInt32Array(366, 363, 368), PackedInt32Array(366, 368, 367), PackedInt32Array(368, 361, 362), PackedInt32Array(362, 369, 368), PackedInt32Array(368, 369, 367), PackedInt32Array(372, 371, 370), PackedInt32Array(370, 28, 372), PackedInt32Array(372, 28, 29), PackedInt32Array(372, 29, 373), PackedInt32Array(375, 374, 376), PackedInt32Array(376, 374, 377), PackedInt32Array(378, 377, 379), PackedInt32Array(379, 377, 380), PackedInt32Array(374, 381, 380), PackedInt32Array(377, 374, 380), PackedInt32Array(383, 382, 371), PackedInt32Array(385, 384, 383), PackedInt32Array(385, 383, 372), PackedInt32Array(372, 383, 371), PackedInt32Array(387, 386, 388), PackedInt32Array(388, 386, 389), PackedInt32Array(386, 390, 389), PackedInt32Array(388, 389, 131), PackedInt32Array(131, 389, 130), PackedInt32Array(130, 389, 391), PackedInt32Array(392, 384, 393), PackedInt32Array(393, 384, 385), PackedInt32Array(393, 385, 389), PackedInt32Array(389, 390, 393)]
+geometry_parsed_geometry_type = 1
+cell_height = 0.05
+agent_radius = 0.25
+agent_max_climb = 0.5
+agent_max_slope = 85.0
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_m3tok"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h3rhr"]
+albedo_texture = ExtResource("18_iuflm")
+roughness_texture = ExtResource("20_yvyrj")
+normal_enabled = true
+normal_texture = ExtResource("19_eejpt")
+uv1_scale = Vector3(120, 120, 120)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rovsu"]
+material = SubResource("StandardMaterial3D_h3rhr")
+size = Vector2(500, 500)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wo82r"]
+size = Vector3(150, 0.15, 150)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cn1mh"]
+font_size = 32
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.5882353)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="Animation" id="Animation_jq455"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6n5qr"]
+resource_name = "fade"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xlbl2"]
+_data = {
+&"RESET": SubResource("Animation_jq455"),
+&"fade": SubResource("Animation_6n5qr")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wo82r"]
+bg_color = Color(0, 0, 0, 0.231373)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_ii2us"]
+font = ExtResource("22_pqn7s")
+font_size = 120
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 0.3254902)
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4ppor"]
+font = ExtResource("22_pqn7s")
+font_size = 65
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 0.3254902)
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_m2ffa"]
+color = Color(1, 1, 1, 1)
+thickness = 10
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_g41fg"]
+color = Color(0.266703, 0.48486, 1, 1)
+thickness = 10
+
+[sub_resource type="Theme" id="Theme_lgwnu"]
+default_font = ExtResource("22_pqn7s")
+default_font_size = 65
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8srl7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxnf1"]
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_80a12"]
+size = Vector3(1.875, 1, 4.7374115)
+
+[sub_resource type="GDScript" id="GDScript_kfqen"]
+script/source = "extends StaticBody3D
+
+@export var player:CharacterBody3D
+
+const Baloon = preload(\"res://assets/dialogue/balloon.tscn\")
+
+@export var dialogue_resource: DialogueResource
+
+func _ready() -> void:
+	pass # Replace with function body.
+
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bqvky"]
+size = Vector3(2.8745117, 1, 1.3798828)
+
+[node name="Main" type="Node" node_paths=PackedStringArray("bobby", "valeria", "player", "taskbar_label", "black_screen", "black_screen_anim", "area_barrier_stage1", "light", "lampuID", "hp_table", "prolog3Position")]
+process_mode = 3
+script = ExtResource("1_sau28")
+dialogue_resource = ExtResource("2_vp43x")
+bobby = NodePath("World/Entity/e_bobby")
+valeria = NodePath("World/Entity/e_valeria")
+player = NodePath("World/Entity/Player")
+taskbar_label = NodePath("CanvasLayer/TaskBar/VBoxContainer/task")
+black_screen = NodePath("CanvasLayer/BlackScreen")
+black_screen_anim = NodePath("CanvasLayer/BlackScreen/AnimationPlayer")
+area_barrier_stage1 = NodePath("Area_pembatas1")
+light = NodePath("World/Static_Objects/NavigationRegion3D/Lights")
+lampuID = [NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu1"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu2"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu3"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu4"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu5"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu6"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu7"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu8"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu9"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu10"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu11"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu12"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu13"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu14"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu15"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu16"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu17"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu18"), NodePath("World/Static_Objects/NavigationRegion3D/Lights/lampu19")]
+hp_table = NodePath("World/Static_Objects/NavigationRegion3D/Interactable_Objects/Phone")
+prolog3Position = NodePath("MC_1")
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Shader" type="Node3D" parent="World"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World/Shader"]
+environment = SubResource("Environment_pcnys")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World/Shader"]
+transform = Transform3D(-0.80757445, -0.54983777, -0.21331248, 0.04685862, -0.42036682, 0.9061436, -0.5879014, 0.7217828, 0.36524218, 0, 23.727104, 0)
+light_energy = 0.001
+shadow_enabled = false
+shadow_transmittance_bias = 1.04
+
+[node name="Entity" type="Node3D" parent="World"]
+
+[node name="Player" parent="World/Entity" node_paths=PackedStringArray("popUpText") instance=ExtResource("4_jx18k")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -11.275372, 1.0514615, 12.342666)
+can_freefly = true
+popUpText = NodePath("../../../CanvasLayer/OtherUI/PopUpText")
+
+[node name="e_bobby" parent="World/Entity" node_paths=PackedStringArray("patrol_points", "player", "game_over") instance=ExtResource("5_sn681")]
+transform = Transform3D(-0.9962281, 0, 0.08677322, 0, 1, 0, -0.08677322, 0, -0.9962281, 7.212949, 0.34296215, 12.11991)
+floor_max_angle = 1.4835298
+patrol_points = [NodePath("../../../Enemy_Patrol_Marker/RTamu"), NodePath("../../../Enemy_Patrol_Marker/Balkon"), NodePath("../../../Enemy_Patrol_Marker/LR"), NodePath("../../../Enemy_Patrol_Marker/Kamar1"), NodePath("../../../Enemy_Patrol_Marker/CCTV"), NodePath("../../../Enemy_Patrol_Marker/KMandi1"), NodePath("../../../Enemy_Patrol_Marker/Gudang"), NodePath("../../../Enemy_Patrol_Marker/Garasi"), NodePath("../../../Enemy_Patrol_Marker/KMandi2"), NodePath("../../../Enemy_Patrol_Marker/Dapur"), NodePath("../../../Enemy_Patrol_Marker/ParkirLuar"), NodePath("../../../Enemy_Patrol_Marker/Cuci"), NodePath("../../../Enemy_Patrol_Marker/DepanTangga"), NodePath("../../../Enemy_Patrol_Marker/Kamar2")]
+player = NodePath("../Player")
+game_over = NodePath("../../../CanvasLayer/GameOver")
+
+[node name="e_valeria" parent="World/Entity" node_paths=PackedStringArray("patrol_points", "player", "game_over") instance=ExtResource("6_6xq4a")]
+transform = Transform3D(-0.66975296, 0, 0.742584, 0, 1, 0, -0.742584, 0, -0.66975296, 5.184681, 0.3159675, 12.11991)
+floor_max_angle = 1.4835298
+patrol_points = [NodePath("../../../Enemy_Patrol_Marker/ParkirLuar"), NodePath("../../../Enemy_Patrol_Marker/Garasi"), NodePath("../../../Enemy_Patrol_Marker/KMandi1"), NodePath("../../../Enemy_Patrol_Marker/RTamu"), NodePath("../../../Enemy_Patrol_Marker/Dapur"), NodePath("../../../Enemy_Patrol_Marker/LR"), NodePath("../../../Enemy_Patrol_Marker/Kamar1"), NodePath("../../../Enemy_Patrol_Marker/DepanTangga"), NodePath("../../../Enemy_Patrol_Marker/Kamar2"), NodePath("../../../Enemy_Patrol_Marker/KMandi2"), NodePath("../../../Enemy_Patrol_Marker/Balkon"), NodePath("../../../Enemy_Patrol_Marker/Cuci"), NodePath("../../../Enemy_Patrol_Marker/CCTV"), NodePath("../../../Enemy_Patrol_Marker/Gudang")]
+player = NodePath("../Player")
+game_over = NodePath("../../../CanvasLayer/GameOver")
+
+[node name="Static_Objects" type="Node3D" parent="World"]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="World/Static_Objects"]
+navigation_mesh = SubResource("NavigationMesh_vib1c")
+
+[node name="house" parent="World/Static_Objects/NavigationRegion3D" instance=ExtResource("7_cm0rl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0270565, 0.28589964, 3.8681917)
+
+[node name="Interactable_Objects" type="Node3D" parent="World/Static_Objects/NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4097333, 0)
+
+[node name="Refrigerator" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("8_0rcly")]
+transform = Transform3D(-1.2, 0, 1.8119498e-07, 0, 1.2, 0, -1.8119498e-07, 0, -1.2, -8.599342, 1.7355562, -7.2315745)
+
+[node name="Battery" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("9_hhp8b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.617964, 5.474397, -6.276807)
+
+[node name="Battery2" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("9_hhp8b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.688787, 5.8120327, 7.2828007)
+
+[node name="Generator" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("10_k8vax")]
+transform = Transform3D(0.649519, 0, -0.375, 0, 0.75, 0, 0.375, 0, 0.649519, 7.9156594, 0.77129436, 5.4157743)
+
+[node name="Microwave" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("11_mv6v3")]
+transform = Transform3D(0.29746073, 0, 0.03895022, 0, 0.3, 0, -0.03895022, 0, 0.29746073, -12.917218, 2.6295445, -7.29626)
+
+[node name="Phone" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects" instance=ExtResource("12_sdlm8")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.336809, 5.8083735, 3.6341197)
+
+[node name="Switchs" type="Node3D" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects"]
+
+[node name="saklar" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-0.04999999, 0, 6.5567063e-09, 0, 0.049999993, 0, -6.5567063e-09, 0, -0.04999999, -8.056371, 6.4120097, 2.7113943)
+
+[node name="saklar1" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-2.1855693e-09, 0, -0.049999997, 0, 0.049999993, 0, 0.049999997, 0, -2.1855693e-09, -5.7279544, 6.4120097, -1.8321127)
+saklarID = 1
+
+[node name="saklar2" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(0.049999997, 0, -2.1855695e-09, 0, 0.049999993, 0, 2.1855695e-09, 0, 0.049999997, -9.828494, 6.4120097, -0.9893177)
+saklarID = 2
+
+[node name="saklar3" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-4.371139e-09, 0, -0.049999997, 0, 0.049999993, 0, 0.049999997, 0, -4.371139e-09, -5.7279544, 6.4120097, -2.2657068)
+saklarID = 3
+
+[node name="saklar4" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-4.371139e-09, 0, -0.049999997, 0, 0.049999993, 0, 0.049999997, 0, -4.371139e-09, -1.8683012, 6.4120097, 3.1283908)
+saklarID = 4
+
+[node name="saklar5" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-4.371139e-09, 0, -0.049999997, 0, 0.049999993, 0, 0.049999997, 0, -4.371139e-09, 2.8389375, 6.4120097, 8.048893)
+saklarID = 5
+
+[node name="saklar6" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-4.371139e-09, 0, -0.049999997, 0, 0.049999993, 0, 0.049999997, 0, -4.371139e-09, 4.940547, 6.4120097, 1.3863227)
+saklarID = 6
+
+[node name="saklar7" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-4.371139e-09, 0, -0.049999997, 0, 0.049999993, 0, 0.049999997, 0, -4.371139e-09, 4.9491396, 6.4120097, -2.3025546)
+saklarID = 7
+
+[node name="saklar8" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-0.049999997, 0, 6.556708e-09, 0, 0.049999993, 0, -6.556708e-09, 0, -0.049999997, -1.2501831, 6.4120097, 9.727908)
+saklarID = 8
+
+[node name="saklar9" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-0.049999997, 0, 6.556708e-09, 0, 0.049999993, 0, -6.556708e-09, 0, -0.049999997, -1.6498561, 6.4120097, 9.727908)
+saklarID = 9
+
+[node name="saklar10" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-0.049999997, 0, 6.556708e-09, 0, 0.049999993, 0, -6.556708e-09, 0, -0.049999997, -7.8976884, 3.1888063, 8.243595)
+saklarID = 10
+
+[node name="saklar19" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-0.049999997, 0, 6.556708e-09, 0, 0.049999993, 0, -6.556708e-09, 0, -0.049999997, -7.50895, 3.1888063, 8.243595)
+saklarID = 19
+
+[node name="saklar11" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(4.440892e-16, 0, 0.049999997, 0, 0.049999993, 0, -0.049999997, 0, 4.440892e-16, -2.2959836, 3.1888063, 6.3091726)
+saklarID = 11
+
+[node name="saklar12" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(4.440892e-16, 0, 0.049999997, 0, 0.049999993, 0, -0.049999997, 0, 4.440892e-16, -6.1612377, 3.1888063, -4.133391)
+saklarID = 12
+
+[node name="saklar13" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-4.656613e-09, 0, -0.049999997, 0, 0.049999993, 0, 0.049999997, 0, -4.656613e-09, -5.732552, 3.1888063, -4.133391)
+saklarID = 13
+
+[node name="saklar14" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(9.027751e-09, 0, 0.049999997, 0, 0.049999993, 0, -0.049999997, 0, 9.027751e-09, 2.242741, 3.1888063, 4.5869455)
+saklarID = 14
+
+[node name="saklar15" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(-4.6566124e-09, 0, -0.049999997, 0, 0.049999993, 0, 0.049999997, 0, -4.6566124e-09, 2.666904, 2.5238583, 8.75449)
+saklarID = 15
+
+[node name="saklar16" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(9.027751e-09, 0, 0.049999997, 0, 0.049999993, 0, -0.049999997, 0, 9.027751e-09, 2.242741, 3.1888063, 4.194794)
+saklarID = 16
+
+[node name="saklar18" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(9.027751e-09, 0, 0.049999997, 0, 0.049999993, 0, -0.049999997, 0, 9.027751e-09, 2.242741, 3.1888063, 4.990137)
+saklarID = 18
+
+[node name="saklar17" parent="World/Static_Objects/NavigationRegion3D/Interactable_Objects/Switchs" instance=ExtResource("14_btbay")]
+transform = Transform3D(0.049999997, 0, -7.450581e-09, 0, 0.04999999, 0, 7.450581e-09, 0, 0.049999997, 3.9809341, 3.1888063, 0.7685553)
+saklarID = 17
+
+[node name="hideable_objects" type="Node3D" parent="World/Static_Objects/NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37057877, 0)
+
+[node name="HO_Wardrobe" parent="World/Static_Objects/NavigationRegion3D/hideable_objects" instance=ExtResource("15_cqsrg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.429568, 1.7750708, 11.192756)
+
+[node name="HO_Wardrobe2" parent="World/Static_Objects/NavigationRegion3D/hideable_objects" instance=ExtResource("15_cqsrg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.247676, 1.7750708, -3.471159)
+
+[node name="HO_Wardrobe3" parent="World/Static_Objects/NavigationRegion3D/hideable_objects" instance=ExtResource("15_cqsrg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.052634, 0.8272358, 7.7699556)
+
+[node name="Bed" parent="World/Static_Objects/NavigationRegion3D/hideable_objects" instance=ExtResource("16_o8pf1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.0199585, 1.790148, -1.8937254)
+
+[node name="Bed2" parent="World/Static_Objects/NavigationRegion3D/hideable_objects" instance=ExtResource("16_o8pf1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.734258, 4.772349, 4.344683)
+
+[node name="Lights" type="Node3D" parent="World/Static_Objects/NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.613, -0.415, 0)
+
+[node name="lampu" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -6.2239923, 7.864363, 6.0589495)
+
+[node name="lampu1" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -6.2239923, 7.8600464, 0.85623026)
+
+[node name="lampu2" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -7.153743, 7.864926, -4.482838)
+
+[node name="lampu3" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 2.1661887, 7.8519278, -2.8305936)
+
+[node name="lampu4" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 2.7849233, 7.845474, 3.2858915)
+
+[node name="lampu5" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 8.94898, 7.8574805, 8.58334)
+
+[node name="lampu6" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 9.749701, 7.854394, 2.0905168)
+
+[node name="lampu7" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 9.982769, 7.8600554, -3.6703463)
+
+[node name="lampu8" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 3.3755581, 7.8561053, 11.612744)
+
+[node name="lampu9" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -7.346776, 7.8616037, 11.612744)
+
+[node name="lampu10" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -9.276522, 4.751714, 4.443548)
+
+[node name="lampu11" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -2.8922062, 4.749264, 4.77569)
+
+[node name="lampu12" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -8.2987995, 4.7512155, -4.482838)
+
+[node name="lampu13" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -1.9844642, 4.7565517, -4.604954)
+
+[node name="lampu14" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 5.023242, 4.75041, 2.637059)
+
+[node name="lampu15" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 8.94898, 4.7409997, 8.58334)
+
+[node name="lampu16" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 9.749701, 4.7478347, 2.6045442)
+
+[node name="lampu17" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 8.52943, 4.755658, -2.3942814)
+
+[node name="lampu18" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 2.929771, 4.7670684, 6.9283814)
+
+[node name="lampu19" parent="World/Static_Objects/NavigationRegion3D/Lights" instance=ExtResource("17_3mphu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -4.149519, 4.7580204, 10.238837)
+
+[node name="World Plane" type="StaticBody3D" parent="World/Static_Objects/NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06836963, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Static_Objects/NavigationRegion3D/World Plane"]
+shape = SubResource("WorldBoundaryShape3D_m3tok")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Static_Objects/NavigationRegion3D/World Plane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3684461, 0)
+mesh = SubResource("PlaneMesh_rovsu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="World/Static_Objects/NavigationRegion3D/World Plane"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Static_Objects/NavigationRegion3D/World Plane/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07563965, 0)
+shape = SubResource("BoxShape3D_wo82r")
+
+[node name="Others" type="Node3D" parent="World/Static_Objects/NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30355883, 0)
+
+[node name="TV" parent="World/Static_Objects/NavigationRegion3D/Others" instance=ExtResource("25_dkfma")]
+transform = Transform3D(0.9330666, 0, 0.3597037, 0, 1, 0, -0.3597037, 0, 0.9330666, 9.0291815, 5.0823708, 6.1344666)
+
+[node name="TV2" parent="World/Static_Objects/NavigationRegion3D/Others" instance=ExtResource("25_dkfma")]
+transform = Transform3D(0.8725728, 0, -0.48848414, 0, 1, 0, 0.48848414, 0, 0.8725728, 9.071303, 5.0823708, 7.5091424)
+
+[node name="Roads" type="Node3D" parent="World/Static_Objects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.103652, 0)
+
+[node name="car" parent="World/Static_Objects/Roads" instance=ExtResource("22_k5gjy")]
+transform = Transform3D(-2.6226834e-08, 0, -0.6, 0, 0.6, 0, 0.6, 0, -2.6226834e-08, -3.114347, 0.035282373, 30.688484)
+
+[node name="road" parent="World/Static_Objects/Roads" instance=ExtResource("18_fb8rp")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, -3.1094778, 0.42484117, 27.585217)
+
+[node name="road2" parent="World/Static_Objects/Roads" instance=ExtResource("18_fb8rp")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 52.113632, 0.42484117, 27.585217)
+
+[node name="road3" parent="World/Static_Objects/Roads" instance=ExtResource("18_fb8rp")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 107.45258, 0.42484117, 27.585217)
+
+[node name="road4" parent="World/Static_Objects/Roads" instance=ExtResource("18_fb8rp")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 162.67569, 0.42484117, 27.585217)
+
+[node name="road5" parent="World/Static_Objects/Roads" instance=ExtResource("18_fb8rp")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, -112.849075, 0.42484117, 27.585217)
+
+[node name="road6" parent="World/Static_Objects/Roads" instance=ExtResource("18_fb8rp")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, -57.62597, 0.42484117, 27.585217)
+
+[node name="house_kosong" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.027, 0.035651997, 53.931)
+
+[node name="house_kosong5" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 39.027, 0.035651997, 53.931)
+
+[node name="house_kosong8" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.027, 0.036, 3.868)
+
+[node name="house_kosong11" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.027, 0.036, 3.868)
+
+[node name="house_kosong12" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.027, 0.036, 3.868)
+
+[node name="Fench" type="Node3D" parent="World/Static_Objects/Roads"]
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench3" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.70964, 0, 0)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench3" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench4" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.27564, 0, 0)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench4" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench5" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119.155655, 0, 0)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench5" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench6" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.66266, 0, 0)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench6" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench7" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.50693, 0, 0)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench7" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench8" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.35119, 0, 0)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench8" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench2" type="Node3D" parent="World/Static_Objects/Roads"]
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench2" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench9" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4670105, 0, 55.021835)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench9" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench10" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 38.24263, 0, 55.021835)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench10" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench11" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 77.80863, 0, 55.021835)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench11" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench12" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 117.688644, 0, 55.021835)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench12" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench13" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -41.12967, 0, 55.021835)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench13" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench14" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -80.97394, 0, 55.021835)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench14" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench15" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -120.8182, 0, 55.021835)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench15" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="Fench16" type="Node3D" parent="World/Static_Objects/Roads"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4670105, 0, 55.021835)
+
+[node name="fench" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 19.910536)
+
+[node name="fench2" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 15.200541)
+
+[node name="fench3" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 10.503938)
+
+[node name="fench4" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 5.7939425)
+
+[node name="fench5" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, 1.1111598)
+
+[node name="fench6" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -3.5988355)
+
+[node name="fench7" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -8.295439)
+
+[node name="fench8" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -13.005434)
+
+[node name="fench9" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -17.693972)
+
+[node name="fench10" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -22.403967)
+
+[node name="fench11" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 18.94284, 0.109643295, -27.10057)
+
+[node name="fench12" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 17.615433, 0.109643295, -30.280201)
+
+[node name="fench13" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 12.914366, 0.109643295, -30.280201)
+
+[node name="fench14" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 8.2124195, 0.109643295, -30.280201)
+
+[node name="fench15" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, 3.511352, 0.109643295, -30.280201)
+
+[node name="fench16" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -1.1669521, 0.109643295, -30.280201)
+
+[node name="fench17" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -5.868019, 0.109643295, -30.280201)
+
+[node name="fench18" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -10.569965, 0.109643295, -30.280201)
+
+[node name="fench19" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -15.271032, 0.109643295, -30.280201)
+
+[node name="fench20" parent="World/Static_Objects/Roads/Fench16" instance=ExtResource("21_c03gh")]
+transform = Transform3D(-5.6824803e-08, 0, 1.3, 0, 1.3, 0, -1.3, 0, -5.6824803e-08, -17.411793, 0.109643295, -30.280201)
+
+[node name="house_kosong13" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.027, 0.036, 3.868)
+
+[node name="house_kosong9" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.027, 0.036, 3.868)
+
+[node name="house_kosong10" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119.027, 0.036, 3.868)
+
+[node name="house_kosong6" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.027, 0.035651997, 53.931)
+
+[node name="house_kosong7" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 119.027, 0.035651997, 53.931)
+
+[node name="house_kosong2" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -41.027, 0.035651997, 53.931)
+
+[node name="house_kosong3" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -81.027, 0.035651997, 53.931)
+
+[node name="house_kosong4" parent="World/Static_Objects/Roads" instance=ExtResource("20_vyfrw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -121.027, 0.035651997, 53.931)
+
+[node name="Trashcan" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 56.596016, 0.035282373, 33.624493)
+
+[node name="Trashcan2" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 11.736649, 0.035282373, 34.99025)
+
+[node name="Trashcan4" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -25.793388, 0.035282373, 33.77587)
+
+[node name="Trashcan5" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -79.37016, 0.035282373, 34.169243)
+
+[node name="Trashcan6" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -127.86313, 0.035282373, 20.551214)
+
+[node name="Trashcan8" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -96.438126, 0.035282373, 20.551214)
+
+[node name="Trashcan9" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -42.208286, 0.035282373, 20.551214)
+
+[node name="Trashcan10" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -4.3384805, 0.035282373, 20.551214)
+
+[node name="Trashcan11" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 26.141373, 0.035282373, 20.551214)
+
+[node name="Trashcan12" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 63.97856, 0.035282373, 20.551214)
+
+[node name="Trashcan13" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 106.4455, 0.035282373, 20.551214)
+
+[node name="Trashcan7" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -103.079895, 0.035282373, 34.169243)
+
+[node name="Trashcan3" parent="World/Static_Objects/Roads" instance=ExtResource("32_hbt77")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 92.37848, 0.035282373, 34.792274)
+
+[node name="pinecone" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.482605, 0.1686809, -63.628216)
+
+[node name="pinecone18" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.482605, 0.1686809, -137.3389)
+
+[node name="pinecone19" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.97008, 0.1686809, -137.3389)
+
+[node name="pinecone20" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.628448, 0.1686809, -137.3389)
+
+[node name="pinecone2" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.26878, 0.1686809, -63.628216)
+
+[node name="pinecone3" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7949066, 0.1686809, -63.628216)
+
+[node name="pinecone4" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.7949066, 0.1686809, 120.585175)
+
+[node name="pinecone5" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 115.87027, 0.1686809, 120.585175)
+
+[node name="pinecone16" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 115.87027, 0.1686809, 175.37527)
+
+[node name="pinecone17" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 197.01826, 0.1686809, 175.37527)
+
+[node name="pinecone14" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 188.13007, 0.1686809, 57.961884)
+
+[node name="pinecone15" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 188.13007, 0.1686809, -5.517475)
+
+[node name="pinecone6" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -100.667145, 0.1686809, 120.585175)
+
+[node name="pinecone7" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -38.268295, 0.1686809, 146.98074)
+
+[node name="pinecone8" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 49.51718, 0.1686809, 146.98074)
+
+[node name="pinecone9" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 49.51718, 0.1686809, -137.06238)
+
+[node name="pinecone10" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -111.21933, 0.1686809, -137.06238)
+
+[node name="pinecone11" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -201.82318, 0.1686809, 33.70894)
+
+[node name="pinecone12" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -201.82318, 0.1686809, 69.522705)
+
+[node name="pinecone13" parent="World/Static_Objects/Roads" instance=ExtResource("33_hbt77")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -201.82318, 0.1686809, -27.726318)
+
+[node name="tree" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -105.5741, 0.046106935, 19.792467)
+
+[node name="tree2" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.12101, 0.046106935, 37.53681)
+
+[node name="tree3" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130.19635, 0.046106935, 37.53681)
+
+[node name="tree4" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.385098, 0.046106935, 37.53681)
+
+[node name="tree5" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.694817, 0.046106935, 37.53681)
+
+[node name="tree6" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.971252, 0.046106935, 37.53681)
+
+[node name="tree7" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.80861, 0.046106935, 37.53681)
+
+[node name="tree8" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.95349, 0.046106935, 37.53681)
+
+[node name="tree9" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.984314, 0.046106935, 20.254707)
+
+[node name="tree10" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.651405, 0.046106935, 20.254707)
+
+[node name="tree11" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.75306, 0.046106935, 20.254707)
+
+[node name="tree12" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.428195, 0.046106935, 20.254707)
+
+[node name="tree13" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.375153, 0.046106935, 20.254707)
+
+[node name="tree14" parent="World/Static_Objects/Roads" instance=ExtResource("21_yvyrj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.54971, 0.046106935, 20.254707)
+
+[node name="Enemy_Patrol_Marker" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.438065, -0.04206562, 0)
+
+[node name="ParkirLuar" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -28.115746, 1.9338231, 15.631383)
+
+[node name="Garasi" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -15.042143, 0.8737086, 10.510257)
+
+[node name="KMandi1" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -26.85136, 1.9741924, 4.7758026)
+
+[node name="RTamu" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -32.64743, 1.9338231, 8.226142)
+
+[node name="Dapur" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -31.396719, 1.9338229, -4.3344507)
+
+[node name="LR" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -23.932364, 1.9338231, -2.9790697)
+
+[node name="Kamar1" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -14.836907, 1.9338229, -2.0384562)
+
+[node name="DepanTangga" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -20.036171, 5.1103787, -6.7297015)
+
+[node name="Kamar2" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -29.34193, 5.2306876, 6.2849436)
+
+[node name="KMandi2" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -14.087928, 5.2755823, -4.8680563)
+
+[node name="Balkon" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -27.717278, 5.520246, 11.758127)
+
+[node name="Cuci" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -14.298458, 4.938204, 2.5812073)
+
+[node name="CCTV" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -15.331133, 5.019267, 9.590824)
+
+[node name="Gudang" type="Marker3D" parent="Enemy_Patrol_Marker"]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, -30.523941, 5.2633514, -4.57287)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameOver" parent="CanvasLayer" instance=ExtResource("19_s86o4")]
+visible = false
+
+[node name="GameWin" parent="CanvasLayer" instance=ExtResource("20_ds7pi")]
+visible = false
+
+[node name="OtherUI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PopUpText" type="Label" parent="CanvasLayer/OtherUI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.5
+offset_top = 160.0
+offset_right = 41.5
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TEXT!"
+label_settings = SubResource("LabelSettings_cn1mh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TaskBar" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 25.0
+offset_right = 603.0
+offset_bottom = 289.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/TaskBar"]
+layout_mode = 0
+offset_right = 434.0
+offset_bottom = 292.0
+
+[node name="task" type="Label" parent="CanvasLayer/TaskBar/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+
+[node name="BlackScreen" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/BlackScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/BlackScreen"]
+libraries = {
+&"": SubResource("AnimationLibrary_xlbl2")
+}
+
+[node name="GameSettings" type="Panel" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -814.0
+offset_top = -429.0
+offset_right = 814.0
+offset_bottom = 429.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wo82r")
+script = ExtResource("21_ew3a1")
+
+[node name="TitleTxt" type="Label" parent="CanvasLayer/GameSettings"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 35.645
+offset_right = 210.0
+offset_bottom = 161.645
+grow_horizontal = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_ii2us")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsContainer" type="VBoxContainer" parent="CanvasLayer/GameSettings"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -412.0
+offset_top = -239.0
+offset_right = 412.0
+offset_bottom = 239.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="MusicContainer" type="HBoxContainer" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Txt" type="Label" parent="CanvasLayer/GameSettings/SettingsContainer/MusicContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Music"
+label_settings = SubResource("LabelSettings_4ppor")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="CanvasLayer/GameSettings/SettingsContainer/MusicContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxLine_m2ffa")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_g41fg")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_g41fg")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SFXContainer" type="HBoxContainer" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="Txt" type="Label" parent="CanvasLayer/GameSettings/SettingsContainer/SFXContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "SFX"
+label_settings = SubResource("LabelSettings_4ppor")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="CanvasLayer/GameSettings/SettingsContainer/SFXContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxLine_m2ffa")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_g41fg")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_g41fg")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="FullscreenControl" type="CheckButton" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+theme = SubResource("Theme_lgwnu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8srl7")
+text = "Fullscreen"
+
+[node name="MetricsControl" type="CheckButton" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+theme = SubResource("Theme_lgwnu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8srl7")
+text = "Performance Metrics (FPS)"
+
+[node name="Return_Button" type="Button" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_lgwnu")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.196078, 0.196078, 0.196078, 1)
+theme_override_colors/font_hover_color = Color(0.592157, 0.592157, 0.592157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_bxnf1")
+text = "Return"
+
+[node name="BackToMainMenu_Button" type="Button" parent="CanvasLayer/GameSettings/SettingsContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_lgwnu")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.196078, 0.196078, 0.196078, 1)
+theme_override_colors/font_hover_color = Color(0.592157, 0.592157, 0.592157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bxnf1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_bxnf1")
+text = "Back to Main Menu"
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="GameManager" type="Node" parent="Systems" node_paths=PackedStringArray("timer", "game_Win_UI", "other_UI", "light_group")]
+script = ExtResource("23_jfg5k")
+scene_path = "res://scenes/main_menu.tscn"
+timer = NodePath("Timer")
+game_Win_UI = NodePath("../../CanvasLayer/GameWin")
+other_UI = NodePath("../../CanvasLayer/OtherUI")
+light_group = NodePath("../../World/Static_Objects/NavigationRegion3D/Lights")
+
+[node name="Timer" type="Timer" parent="Systems/GameManager"]
+wait_time = 5.0
+one_shot = true
+
+[node name="Area_pembatas1" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3976479, 3.106256, -14.588341)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("24_5r58d")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_pembatas1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.147831, 2.0110106, 1.8000908)
+shape = SubResource("BoxShape3D_80a12")
+
+[node name="pembatas1" type="StaticBody3D" parent="Area_pembatas1"]
+script = SubResource("GDScript_kfqen")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area_pembatas1/pembatas1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.147831, 2.0110106, 2.0295944)
+shape = SubResource("BoxShape3D_80a12")
+
+[node name="trigger_stage2" type="Area3D" parent="."]
+transform = Transform3D(0.5831868, 0, 0.81233805, 0, 1, 0, -0.81233805, 0, 0.5831868, 5.4921145, 1.9770575, 6.9707603)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trigger_stage2"]
+transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1.0000002, -1.0737247, 0, 0.1899414)
+shape = SubResource("BoxShape3D_bqvky")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="trigger_stage2"]
+transform = Transform3D(0.50000024, 0, 0.86602604, 0, 1, 0, -0.86602604, 0, 0.50000024, -1.324461, 0, 0.9511986)
+shape = SubResource("BoxShape3D_bqvky")
+
+[node name="trigger_stage1" type="Area3D" parent="."]
+transform = Transform3D(0.9950989, 0, -0.098885715, 0, 1, 0, 0.098885715, 0, 0.9950989, -7.544773, 5.033636, 4.689509)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trigger_stage1"]
+transform = Transform3D(1.0000002, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 1.0000002, -2.4656081, 0, 0.32825708)
+shape = SubResource("BoxShape3D_bqvky")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="trigger_stage1"]
+transform = Transform3D(-3.7252903e-08, 0, 1.0000006, 0, 1, 0, -1.0000006, 0, -3.7252903e-08, -1.467917, 0, -0.4924183)
+shape = SubResource("BoxShape3D_bqvky")
+
+[node name="MC_1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7289376, 1.202134, -2.9963965)
+
+[connection signal="value_changed" from="CanvasLayer/GameSettings/SettingsContainer/MusicContainer/MusicSlider" to="CanvasLayer/GameSettings" method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/GameSettings/SettingsContainer/SFXContainer/SFXSlider" to="CanvasLayer/GameSettings" method="_on_sfx_slider_value_changed"]
+[connection signal="toggled" from="CanvasLayer/GameSettings/SettingsContainer/FullscreenControl" to="CanvasLayer/GameSettings" method="_on_fullscreen_control_toggled"]
+[connection signal="toggled" from="CanvasLayer/GameSettings/SettingsContainer/MetricsControl" to="CanvasLayer/GameSettings" method="_on_metrics_control_toggled"]
+[connection signal="pressed" from="CanvasLayer/GameSettings/SettingsContainer/Return_Button" to="CanvasLayer/GameSettings" method="_on_return_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameSettings/SettingsContainer/BackToMainMenu_Button" to="CanvasLayer/GameSettings" method="_on_back_to_main_menu_button_pressed"]
+[connection signal="timeout" from="Systems/GameManager/Timer" to="Systems/GameManager" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area_pembatas1" to="." method="_on_area_pembatas_1_body_entered"]
+[connection signal="body_entered" from="trigger_stage2" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="trigger_stage2" to="." method="_on_area_3d_body_exited"]
+[connection signal="body_entered" from="trigger_stage1" to="." method="_on_trigger_stage_1_body_entered"]

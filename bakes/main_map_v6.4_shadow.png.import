@@ -1,0 +1,31 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://b6vv0to58fxsy"
+path.s3tc="res://.godot/imported/main_map_v6.4_shadow.png-91b72388ab8ceff273fe1fad184027b5.s3tc.ctexarray"
+path.etc2="res://.godot/imported/main_map_v6.4_shadow.png-91b72388ab8ceff273fe1fad184027b5.etc2.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://bakes/main_map_v6.4_shadow.png"
+dest_files=["res://.godot/imported/main_map_v6.4_shadow.png-91b72388ab8ceff273fe1fad184027b5.s3tc.ctexarray", "res://.godot/imported/main_map_v6.4_shadow.png-91b72388ab8ceff273fe1fad184027b5.etc2.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/high_quality_mode=0
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=1
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=3

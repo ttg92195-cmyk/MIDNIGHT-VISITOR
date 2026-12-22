@@ -1,0 +1,112 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Export Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages (preinstalled SDK)
+        run: |
+          if [ -z "$ANDROID_HOME" ]; then
+            export ANDROID_HOME=/usr/local/lib/android/sdk
+          fi
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDM" ]; then
+            SDM="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)"
+          fi
+          echo "sdkmanager: $SDM"
+          yes | "$SDM" --licenses > /dev/null 2>&1 || true
+          for p in "platform-tools" "build-tools;34.0.0" "build-tools;35.0.0" "build-tools;36.0.0" "platforms;android-34" "platforms;android-35" "platforms;android-36"; do
+            "$SDM" --install "$p" > /dev/null 2>&1 || echo "skip $p (not available)"
+          done
+          ls "$ANDROID_HOME/build-tools"
+
+      - name: Cache Godot engine and export templates
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/godot-bin
+            /home/runner/.local/share/godot/export_templates
+          key: godot-4.8-stable-templates-v1
+
+      - name: Download Godot 4.8 editor and export templates
+        run: |
+          mkdir -p /home/runner/godot-bin
+          TEMPLATES_DIR=/home/runner/.local/share/godot/export_templates/4.8.stable
+          mkdir -p "$TEMPLATES_DIR"
+          if [ ! -x /home/runner/godot-bin/godot ]; then
+            wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -O /tmp/godot.zip
+            unzip -j /tmp/godot.zip -d /home/runner/godot-bin
+            mv /home/runner/godot-bin/Godot_v4.8-stable_linux.x86_64 /home/runner/godot-bin/godot
+            chmod +x /home/runner/godot-bin/godot
+          fi
+          if [ ! -f "$TEMPLATES_DIR/android_debug.apk" ]; then
+            wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz -O /tmp/templates.tpz
+            unzip -j /tmp/templates.tpz "templates/*" -d "$TEMPLATES_DIR"
+          fi
+          /home/runner/godot-bin/godot --version
+
+      - name: Create debug keystore and Godot editor settings
+        run: |
+          keytool -keyalg RSA -genkeypair -keystore /home/runner/debug.keystore \
+            -storepass android -keypass android -alias androiddebugkey \
+            -dname "CN=Android Debug,O=Android,C=US" -validity 10000
+          if [ -z "$ANDROID_HOME" ]; then
+            export ANDROID_HOME=/usr/local/lib/android/sdk
+          fi
+          echo "sdk=$ANDROID_HOME java=$JAVA_HOME"
+          mkdir -p ~/.config/godot
+          cat > ~/.config/godot/editor_settings-4.tres <<EOF
+          [export]
+
+          android/java_sdk_path="${JAVA_HOME}"
+          android/android_sdk_path="${ANDROID_HOME}"
+          android/debug_keystore="/home/runner/debug.keystore"
+          android/debug_keystore_user="androiddebugkey"
+          android/debug_keystore_pass="android"
+          EOF
+
+      - name: Import project assets
+        run: /home/runner/godot-bin/godot --headless --path . --import
+
+      - name: Export debug APK
+        run: |
+          mkdir -p build/
+          /home/runner/godot-bin/godot --headless --path . --export-debug "Android" build/MIDNIGHT_VISITOR-debug.apk
+
+      - name: Export release APK
+        run: |
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH=/home/runner/debug.keystore \
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER=androiddebugkey \
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=android \
+          /home/runner/godot-bin/godot --headless --path . --export-release "Android" build/MIDNIGHT_VISITOR-release.apk
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MIDNIGHT_VISITOR-APK
+          path: build/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach APKs to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/*.apk

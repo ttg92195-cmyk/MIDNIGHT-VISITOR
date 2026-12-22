@@ -1,0 +1,17 @@
+# Godot 4 editor cache (regenerated automatically)
+.godot/
+
+# Export output
+build/
+Export/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp
+*~
+
+# Export credentials (never commit)
+export_credentials.cfg

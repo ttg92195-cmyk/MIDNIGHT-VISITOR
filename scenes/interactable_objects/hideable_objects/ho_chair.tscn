@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://h165fuqfr1le"]
+
+[ext_resource type="PackedScene" uid="uid://cwox368hgjlss" path="res://scenes/interactable_objects/hideable_objects/hideable_object.tscn" id="1_sbiw8"]
+[ext_resource type="PackedScene" uid="uid://ct8fgq7xb8klw" path="res://scenes/object_assets/chair.tscn" id="2_sbiw8"]
+
+[node name="HO_Chair" instance=ExtResource("1_sbiw8")]
+object_name = "Chair"
+
+[node name="Interact_Collision" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006011963, 1.5, 0)
+
+[node name="Mesh_Placeholder" parent="." index="1"]
+visible = false
+
+[node name="HidePoint_Marker" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+
+[node name="Chair" parent="." index="3" instance=ExtResource("2_sbiw8")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
