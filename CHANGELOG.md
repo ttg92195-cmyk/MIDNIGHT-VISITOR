@@ -39,7 +39,7 @@
 ### 🚨 GitHub push ထဲ လွတ်နေတဲ့ ပရောဂျက်ဖိုင်များ ပြန်ဖြည့်ခြင်း
 - v1.2-alpha push (`9146ebc`) မှာ ပရောဂျက်ဖိုင် ၈၀ ကျော် ပါမလာတာ static check နဲ့ တွေ့ရပါတယ် — **v1.2-alpha APK မှာ gameplay scripts တွေ မပါလို့ game ဝင်ရင် ပျက်နိုင်ပါတယ်** (build ကတော့ success ပြခဲ့ပါတယ်)
 - လွတ်နေတဲ့ ဖိုင်များ — `scenes/systems/` (audio_manager.tscn), `scenes/objects/`, `scenes/object_assets/` (phone, generator, sofa, wardrobe…), `scripts/enemy*.gd`, `scripts/player/` (player_controller, mechanics), `scripts/systems/` (audio_manager, game_manager, lights_manager), `scripts/map.gd`, `scripts/game_over.gd`, `scripts/game_win.gd` စသည်တို့
-- Static verification — referenced-but-missing files ၄၉ ခု (tracked ဖိုင် ၃၄ ခုက ခေါ်ထားတာ) → ဖြည့်ပြီးနောက် ပြန်စစ်ရင် ၀ ဖြစ်ရမယ်
+- Static verification — referenced-but-missing files ၄၉ ခု (tracked ဖိုင် ၃၄ ခုက ခေါ်ထားတာ) → ဖြည့်ပြီးနောက် ၂၃ ခု ကျန်ပါတယ် (ကျန်တာတွေက legacy scene `scenes/map.tscn` / development scene / dialogue_manager addon editor-only refs / escaped-quote false positive များဖြစ်ပြီး **shipped game flow** — menu → loading_screen → `main_map_v6.4.tscn` — အတွက် မသက်ဆိုင်ပါဘူး)
 - အပိုအားသာချက် — original repo ကနေ ပါလာတဲ့ pre-existing error နှစ်ခု (`audio_manager` autoload မတွေ့ရှိ၊ `phone.tscn` broken ref) ကိုလည်း ဒီဖိုင်တွေ ပြည့်စုံလာတာကြောင့် အလိုအလျောက် ဖြေရှင်းသွားပါတယ်
 
 ---
